@@ -1,0 +1,9 @@
+# Phase 1 baseline dependencies (Python 3.13.7, macOS arm64)
+# Minimal set required to reproduce starter_kit/fertility.py with --tokenizer gpt2
+tiktoken==0.14.0
+regex==2026.12.23
+requests==2.34.2
+certifi==2026.11.20
+charset-normalizer==3.5.3
+idna==3.22
+urllib3==2.8.1
