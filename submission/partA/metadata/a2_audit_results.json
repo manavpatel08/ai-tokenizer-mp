@@ -1,0 +1,746 @@
+{
+  "tokenizer": "gpt2 (tiktoken)",
+  "tiktoken_version": "0.14.0",
+  "regex_version": "2026.12.23",
+  "test_a_whitespace": {
+    "controlled": [
+      {
+        "case": "one_space",
+        "input": "the cat sat",
+        "split_single_space": [
+          "the",
+          "cat",
+          "sat"
+        ],
+        "count_single_space": 3,
+        "split_whitespace": [
+          "the",
+          "cat",
+          "sat"
+        ],
+        "count_whitespace": 3,
+        "gpt2_tokens": 3,
+        "fert_single_space": 1.0,
+        "fert_whitespace": 1.0
+      },
+      {
+        "case": "two_spaces",
+        "input": "the cat  sat",
+        "split_single_space": [
+          "the",
+          "cat",
+          "",
+          "sat"
+        ],
+        "count_single_space": 4,
+        "split_whitespace": [
+          "the",
+          "cat",
+          "sat"
+        ],
+        "count_whitespace": 3,
+        "gpt2_tokens": 4,
+        "fert_single_space": 1.0,
+        "fert_whitespace": 1.3333333333333333
+      },
+      {
+        "case": "multiple_spaces",
+        "input": "the   cat    sat",
+        "split_single_space": [
+          "the",
+          "",
+          "",
+          "cat",
+          "",
+          "",
+          "",
+          "sat"
+        ],
+        "count_single_space": 8,
+        "split_whitespace": [
+          "the",
+          "cat",
+          "sat"
+        ],
+        "count_whitespace": 3,
+        "gpt2_tokens": 8,
+        "fert_single_space": 1.0,
+        "fert_whitespace": 2.6666666666666665
+      },
+      {
+        "case": "lead_trail_spaces",
+        "input": "  the cat sat  ",
+        "split_single_space": [
+          "",
+          "",
+          "the",
+          "cat",
+          "sat",
+          "",
+          ""
+        ],
+        "count_single_space": 7,
+        "split_whitespace": [
+          "the",
+          "cat",
+          "sat"
+        ],
+        "count_whitespace": 3,
+        "gpt2_tokens": 6,
+        "fert_single_space": 0.8571428571428571,
+        "fert_whitespace": 2.0
+      },
+      {
+        "case": "tabs",
+        "input": "the\tcat\tsat",
+        "split_single_space": [
+          "the\tcat\tsat"
+        ],
+        "count_single_space": 1,
+        "split_whitespace": [
+          "the",
+          "cat",
+          "sat"
+        ],
+        "count_whitespace": 3,
+        "gpt2_tokens": 5,
+        "fert_single_space": 5.0,
+        "fert_whitespace": 1.6666666666666667
+      }
+    ],
+    "corpora": {
+      "sample_eng": {
+        "words_single_space": 79,
+        "words_whitespace": 78,
+        "extra_empty_tokens": 1,
+        "macro_single_space": 1.2652056277056276,
+        "macro_whitespace": 1.2830627705627706,
+        "delta_abs": 0.017857142857143016,
+        "delta_pct": 1.4114024207690132,
+        "micro_single_space": 1.2531645569620253,
+        "micro_whitespace": 1.2692307692307692
+      },
+      "sample_hin": {
+        "words_single_space": 62,
+        "words_whitespace": 61,
+        "extra_empty_tokens": 1,
+        "macro_single_space": 7.44845238095238,
+        "macro_whitespace": 7.598452380952381,
+        "delta_abs": 0.15000000000000036,
+        "delta_pct": 2.0138411622740473,
+        "micro_single_space": 7.403225806451613,
+        "micro_whitespace": 7.524590163934426
+      },
+      "flores_raw_eng_Latn": {
+        "words_single_space": 21901,
+        "words_whitespace": 21901,
+        "extra_empty_tokens": 0,
+        "macro_single_space": 1.2873650861783383,
+        "macro_whitespace": 1.2873650861783383,
+        "delta_abs": 0.0,
+        "delta_pct": 0.0,
+        "micro_single_space": 1.2782064745902013,
+        "micro_whitespace": 1.2782064745902013
+      },
+      "flores_raw_hin_Deva": {
+        "words_single_space": 25649,
+        "words_whitespace": 25643,
+        "extra_empty_tokens": 6,
+        "macro_single_space": 7.865102262246349,
+        "macro_whitespace": 7.866883101778983,
+        "delta_abs": 0.001780839532633749,
+        "delta_pct": 0.022642293428046592,
+        "micro_single_space": 7.8247105150298255,
+        "micro_whitespace": 7.8265413563155635
+      },
+      "flores_raw_kan_Knda": {
+        "words_single_space": 16477,
+        "words_whitespace": 16100,
+        "extra_empty_tokens": 377,
+        "macro_single_space": 22.569814271755327,
+        "macro_whitespace": 23.019266063108855,
+        "delta_abs": 0.4494517913535283,
+        "delta_pct": 1.9913845366285905,
+        "micro_single_space": 22.297020088608363,
+        "micro_whitespace": 22.819130434782608
+      },
+      "flores_raw_tam_Taml": {
+        "words_single_space": 16875,
+        "words_whitespace": 16775,
+        "extra_empty_tokens": 100,
+        "macro_single_space": 25.12700532444815,
+        "macro_whitespace": 25.252269044440176,
+        "delta_abs": 0.12526371999202723,
+        "delta_pct": 0.498522280608377,
+        "micro_single_space": 24.900385185185186,
+        "micro_whitespace": 25.048822652757078
+      },
+      "flores_raw_tel_Telu": {
+        "words_single_space": 17177,
+        "words_whitespace": 16938,
+        "extra_empty_tokens": 239,
+        "macro_single_space": 20.56561213365397,
+        "macro_whitespace": 20.82984689602662,
+        "delta_abs": 0.26423476237264865,
+        "delta_pct": 1.2848378188570895,
+        "micro_single_space": 20.42545264015835,
+        "micro_whitespace": 20.713661589325778
+      },
+      "flores_raw_mal_Mlym": {
+        "words_single_space": 15001,
+        "words_whitespace": 14930,
+        "extra_empty_tokens": 71,
+        "macro_single_space": 27.58449292626874,
+        "macro_whitespace": 27.68937515099172,
+        "delta_abs": 0.10488222472297792,
+        "delta_pct": 0.38022168833525477,
+        "micro_single_space": 27.331111259249383,
+        "micro_whitespace": 27.461085063630275
+      }
+    },
+    "sample_ratio_sp": 5.887147684016937,
+    "sample_ratio_ws": 5.92212053477289
+  },
+  "test_b_lowercasing": {
+    "controlled": [
+      {
+        "case": "capitalized",
+        "orig": "Bengaluru Airport handled record traffic in March.",
+        "lower": "bengaluru airport handled record traffic in march.",
+        "tokens_orig": 11,
+        "tokens_lower": 11,
+        "delta": 0,
+        "pct": 0.0
+      },
+      {
+        "case": "uppercase_acronyms",
+        "orig": "NASA and ISRO announced a GPU cluster update.",
+        "lower": "nasa and isro announced a gpu cluster update.",
+        "tokens_orig": 10,
+        "tokens_lower": 12,
+        "delta": 2,
+        "pct": 20.0
+      },
+      {
+        "case": "proper_nouns",
+        "orig": "We visited Mysuru on Thursday near MG Road.",
+        "lower": "we visited mysuru on thursday near mg road.",
+        "tokens_orig": 11,
+        "tokens_lower": 12,
+        "delta": 1,
+        "pct": 9.090909090909092
+      },
+      {
+        "case": "mixed_case",
+        "orig": "iPhone MacBook PyTorch OpenAI GPT",
+        "lower": "iphone macbook pytorch openai gpt",
+        "tokens_orig": 9,
+        "tokens_lower": 11,
+        "delta": 2,
+        "pct": 22.22222222222222
+      },
+      {
+        "case": "hindi_caseless",
+        "orig": "बेंगलुरु में आज हल्की बारिश हो रही है।",
+        "lower": "बेंगलुरु में आज हल्की बारिश हो रही है।",
+        "tokens_orig": 61,
+        "tokens_lower": 61,
+        "delta": 0,
+        "pct": 0.0
+      }
+    ],
+    "corpora": {
+      "sample_eng": {
+        "tokens_orig": 96,
+        "tokens_lower": 99,
+        "delta_tokens": 3,
+        "macro_orig": 1.2293290043290042,
+        "macro_lower": 1.2652056277056276,
+        "delta_pct": 2.9183907034069962,
+        "tpc_orig": 0.2195624371190122,
+        "tpc_lower": 0.2256359380861302
+      },
+      "sample_hin": {
+        "tokens_orig": 459,
+        "tokens_lower": 459,
+        "delta_tokens": 0,
+        "macro_orig": 7.44845238095238,
+        "macro_lower": 7.44845238095238,
+        "delta_pct": 0.0,
+        "tpc_orig": 1.5791082199963777,
+        "tpc_lower": 1.5791082199963777
+      },
+      "flores_raw_eng_Latn": {
+        "tokens_orig": 27044,
+        "tokens_lower": 27994,
+        "delta_tokens": 950,
+        "macro_orig": 1.2444278318059754,
+        "macro_lower": 1.2873650861783383,
+        "delta_pct": 3.450361143888134,
+        "tpc_orig": 0.20700197182994035,
+        "tpc_lower": 0.21405492896120265
+      },
+      "flores_raw_hin_Deva": {
+        "tokens_orig": 200688,
+        "tokens_lower": 200696,
+        "delta_tokens": 8,
+        "macro_orig": 7.864744848400067,
+        "macro_lower": 7.865102262246349,
+        "delta_pct": 0.004544506569153966,
+        "tpc_orig": 1.5291895055915492,
+        "tpc_lower": 1.5292604763997875
+      },
+      "flores_raw_kan_Knda": {
+        "tokens_orig": 367366,
+        "tokens_lower": 367388,
+        "delta_tokens": 22,
+        "macro_orig": 22.568569626947852,
+        "macro_lower": 22.569814271755327,
+        "delta_pct": 0.005514947681879718,
+        "tpc_orig": 2.659726467182558,
+        "tpc_lower": 2.6598958360992717
+      },
+      "flores_raw_tam_Taml": {
+        "tokens_orig": 420171,
+        "tokens_lower": 420194,
+        "delta_tokens": 23,
+        "macro_orig": 25.125554610684553,
+        "macro_lower": 25.12700532444815,
+        "delta_pct": 0.005773857676276112,
+        "tpc_orig": 2.7237683593917685,
+        "tpc_lower": 2.723940943061701
+      },
+      "flores_raw_tel_Telu": {
+        "tokens_orig": 350748,
+        "tokens_lower": 350848,
+        "delta_tokens": 100,
+        "macro_orig": 20.559786102325468,
+        "macro_lower": 20.56561213365397,
+        "delta_pct": 0.028337023058057326,
+        "tpc_orig": 2.6444435438762257,
+        "tpc_lower": 2.6451650645917573
+      },
+      "flores_raw_mal_Mlym": {
+        "tokens_orig": 409983,
+        "tokens_lower": 409994,
+        "delta_tokens": 11,
+        "macro_orig": 27.583809535777274,
+        "macro_lower": 27.58449292626874,
+        "delta_pct": 0.0024775058375485328,
+        "tpc_orig": 2.742958371905465,
+        "tpc_lower": 2.7430394588312708
+      }
+    },
+    "sample_ratio_orig": 6.058957654723128,
+    "sample_ratio_lower": 5.887147684016937,
+    "flores_hin_eng_orig": 6.319968621230818,
+    "flores_hin_eng_lower": 6.109457485439992
+  },
+  "test_c_char_counting": {
+    "examples": [
+      {
+        "label": "eng_word",
+        "text": "coffee",
+        "codepoints": 6,
+        "graphemes": 6,
+        "utf8_bytes": 6,
+        "gpt2_tokens": 2,
+        "zwj": 0,
+        "zwnj": 0
+      },
+      {
+        "label": "eng_accent_nfc",
+        "text": "café",
+        "codepoints": 4,
+        "graphemes": 4,
+        "utf8_bytes": 5,
+        "gpt2_tokens": 3,
+        "zwj": 0,
+        "zwnj": 0
+      },
+      {
+        "label": "eng_accent_nfd",
+        "text": "café",
+        "codepoints": 5,
+        "graphemes": 4,
+        "utf8_bytes": 6,
+        "gpt2_tokens": 4,
+        "zwj": 0,
+        "zwnj": 0
+      },
+      {
+        "label": "hin_nukta_conjunct",
+        "text": "हफ़्ते",
+        "codepoints": 6,
+        "graphemes": 2,
+        "utf8_bytes": 18,
+        "gpt2_tokens": 12,
+        "zwj": 0,
+        "zwnj": 0
+      },
+      {
+        "label": "hin_candrabindu",
+        "text": "पहुँची",
+        "codepoints": 6,
+        "graphemes": 3,
+        "utf8_bytes": 18,
+        "gpt2_tokens": 12,
+        "zwj": 0,
+        "zwnj": 0
+      },
+      {
+        "label": "kan_zwj_zwnj",
+        "text": "ಎಪಿಸೋಡ್‌ನಲ್ಲಿ",
+        "codepoints": 13,
+        "graphemes": 7,
+        "utf8_bytes": 39,
+        "gpt2_tokens": 38,
+        "zwj": 0,
+        "zwnj": 1
+      },
+      {
+        "label": "tam_vowel_sign",
+        "text": "நீரிழிவு",
+        "codepoints": 8,
+        "graphemes": 4,
+        "utf8_bytes": 24,
+        "gpt2_tokens": 24,
+        "zwj": 0,
+        "zwnj": 0
+      },
+      {
+        "label": "tel_conjunct",
+        "text": "ప్రస్తుతం",
+        "codepoints": 9,
+        "graphemes": 3,
+        "utf8_bytes": 27,
+        "gpt2_tokens": 27,
+        "zwj": 0,
+        "zwnj": 0
+      },
+      {
+        "label": "mal_chillu_zwj",
+        "text": "സ്ഥാപിതമായത് മുതൽ‌",
+        "codepoints": 18,
+        "graphemes": 10,
+        "utf8_bytes": 52,
+        "gpt2_tokens": 51,
+        "zwj": 0,
+        "zwnj": 1
+      }
+    ],
+    "flores_corpus": {
+      "eng_Latn": {
+        "n_lines": 1012,
+        "total_tokens": 27044,
+        "total_words": 21901,
+        "total_codepoints": 131966,
+        "total_graphemes": 131966,
+        "total_utf8_bytes": 132096,
+        "macro_tok_per_word": 1.2444278318059754,
+        "micro_tok_per_word": 1.2348294598420164,
+        "macro_tok_per_codepoint": 0.20700197182994035,
+        "micro_tok_per_codepoint": 0.2049315732840277,
+        "micro_tok_per_grapheme": 0.2049315732840277,
+        "micro_tok_per_utf8_byte": 0.2047298934108527
+      },
+      "hin_Deva": {
+        "n_lines": 1012,
+        "total_tokens": 200467,
+        "total_words": 25643,
+        "total_codepoints": 131058,
+        "total_graphemes": 85956,
+        "total_utf8_bytes": 337073,
+        "macro_tok_per_word": 7.857802119854888,
+        "micro_tok_per_word": 7.817611043949616,
+        "macro_tok_per_codepoint": 1.5289272349372793,
+        "micro_tok_per_codepoint": 1.5296052129591478,
+        "micro_tok_per_grapheme": 2.332204848992508,
+        "micro_tok_per_utf8_byte": 0.5947287382851786
+      },
+      "kan_Knda": {
+        "n_lines": 1012,
+        "total_tokens": 367405,
+        "total_words": 16100,
+        "total_codepoints": 138040,
+        "total_graphemes": 90371,
+        "total_utf8_bytes": 375380,
+        "macro_tok_per_word": 23.02045520129743,
+        "micro_tok_per_word": 22.820186335403726,
+        "macro_tok_per_codepoint": 2.6597603377766528,
+        "micro_tok_per_codepoint": 2.661583598956824,
+        "micro_tok_per_grapheme": 4.065518805811599,
+        "micro_tok_per_utf8_byte": 0.9787548617401034
+      },
+      "tam_Taml": {
+        "n_lines": 1012,
+        "total_tokens": 420177,
+        "total_words": 16775,
+        "total_codepoints": 154133,
+        "total_graphemes": 99724,
+        "total_utf8_bytes": 421641,
+        "macro_tok_per_word": 25.251080449677758,
+        "micro_tok_per_word": 25.04780923994039,
+        "macro_tok_per_codepoint": 2.723771045235885,
+        "micro_tok_per_codepoint": 2.7260677466863035,
+        "micro_tok_per_grapheme": 4.213398981188079,
+        "micro_tok_per_utf8_byte": 0.9965278518929611
+      },
+      "tel_Telu": {
+        "n_lines": 1012,
+        "total_tokens": 350763,
+        "total_words": 16938,
+        "total_codepoints": 132470,
+        "total_graphemes": 76567,
+        "total_utf8_bytes": 353676,
+        "macro_tok_per_word": 20.824589816354237,
+        "micro_tok_per_word": 20.70864328728303,
+        "macro_tok_per_codepoint": 2.644450775678175,
+        "micro_tok_per_codepoint": 2.6478674416849097,
+        "micro_tok_per_grapheme": 4.581125027753471,
+        "micro_tok_per_utf8_byte": 0.9917636480846876
+      },
+      "mal_Mlym": {
+        "n_lines": 1012,
+        "total_tokens": 409995,
+        "total_words": 14930,
+        "total_codepoints": 149336,
+        "total_graphemes": 79417,
+        "total_utf8_bytes": 411753,
+        "macro_tok_per_word": 27.689421768519956,
+        "micro_tok_per_word": 27.46115204286671,
+        "macro_tok_per_codepoint": 2.7429676344828273,
+        "micro_tok_per_codepoint": 2.7454532061927464,
+        "micro_tok_per_grapheme": 5.1625596534746965,
+        "micro_tok_per_utf8_byte": 0.9957304500513657
+      }
+    }
+  },
+  "test_d_macro_vs_micro": {
+    "toy_eng": {
+      "lines": [
+        "Okay.",
+        "The quick brown fox jumps over the lazy dog near the quiet river bank every single morning."
+      ],
+      "macro": 1.5294117647058822,
+      "micro": 1.1111111111111112
+    },
+    "corpora": {
+      "sample_eng": {
+        "macro": 1.2652056277056276,
+        "micro": 1.2531645569620253,
+        "delta": -0.012041070743602278,
+        "delta_pct": -0.9517085981855786,
+        "total_tokens": 99,
+        "total_words": 79
+      },
+      "sample_hin": {
+        "macro": 7.44845238095238,
+        "micro": 7.403225806451613,
+        "delta": -0.04522657450076739,
+        "delta_pct": -0.6071942490553265,
+        "total_tokens": 459,
+        "total_words": 62
+      },
+      "flores_raw_eng_Latn": {
+        "macro": 1.2873650861783383,
+        "micro": 1.2782064745902013,
+        "delta": -0.009158611588137022,
+        "delta_pct": -0.7114230210580903,
+        "total_tokens": 27994,
+        "total_words": 21901
+      },
+      "flores_raw_hin_Deva": {
+        "macro": 7.865102262246349,
+        "micro": 7.8247105150298255,
+        "delta": -0.04039174721652383,
+        "delta_pct": -0.5135565421750481,
+        "total_tokens": 200696,
+        "total_words": 25649
+      },
+      "flores_raw_kan_Knda": {
+        "macro": 22.569814271755327,
+        "micro": 22.297020088608363,
+        "delta": -0.2727941831469636,
+        "delta_pct": -1.2086682675468357,
+        "total_tokens": 367388,
+        "total_words": 16477
+      },
+      "flores_raw_tam_Taml": {
+        "macro": 25.12700532444815,
+        "micro": 24.900385185185186,
+        "delta": -0.22662013926296254,
+        "delta_pct": -0.9018987194724116,
+        "total_tokens": 420194,
+        "total_words": 16875
+      },
+      "flores_raw_tel_Telu": {
+        "macro": 20.56561213365397,
+        "micro": 20.42545264015835,
+        "delta": -0.14015949349562007,
+        "delta_pct": -0.6815235675200755,
+        "total_tokens": 350848,
+        "total_words": 17177
+      },
+      "flores_raw_mal_Mlym": {
+        "macro": 27.58449292626874,
+        "micro": 27.331111259249383,
+        "delta": -0.25338166701935805,
+        "delta_pct": -0.9185656147337131,
+        "total_tokens": 409994,
+        "total_words": 15001
+      }
+    }
+  },
+  "test_g_nfc": {
+    "corpus_summary": {
+      "eng_Latn": {
+        "not_nfc_lines": 0,
+        "tokens_raw": 27044,
+        "tokens_nfc": 27044,
+        "delta_tokens": 0,
+        "delta_tokens_pct": 0.0,
+        "codepoints_raw": 131966,
+        "codepoints_nfc": 131966,
+        "delta_codepoints": 0,
+        "changed_token_count_lines": 0
+      },
+      "hin_Deva": {
+        "not_nfc_lines": 93,
+        "tokens_raw": 200467,
+        "tokens_nfc": 200688,
+        "delta_tokens": 221,
+        "delta_tokens_pct": 0.11024258356737018,
+        "codepoints_raw": 131058,
+        "codepoints_nfc": 131180,
+        "delta_codepoints": 122,
+        "changed_token_count_lines": 92
+      },
+      "kan_Knda": {
+        "not_nfc_lines": 7,
+        "tokens_raw": 367405,
+        "tokens_nfc": 367366,
+        "delta_tokens": -39,
+        "delta_tokens_pct": -0.010614988908697486,
+        "codepoints_raw": 138040,
+        "codepoints_nfc": 138027,
+        "delta_codepoints": -13,
+        "changed_token_count_lines": 7
+      },
+      "tam_Taml": {
+        "not_nfc_lines": 2,
+        "tokens_raw": 420177,
+        "tokens_nfc": 420171,
+        "delta_tokens": -6,
+        "delta_tokens_pct": -0.0014279696413654246,
+        "codepoints_raw": 154133,
+        "codepoints_nfc": 154131,
+        "delta_codepoints": -2,
+        "changed_token_count_lines": 2
+      },
+      "tel_Telu": {
+        "not_nfc_lines": 1,
+        "tokens_raw": 350763,
+        "tokens_nfc": 350748,
+        "delta_tokens": -15,
+        "delta_tokens_pct": -0.0042763917516955895,
+        "codepoints_raw": 132470,
+        "codepoints_nfc": 132465,
+        "delta_codepoints": -5,
+        "changed_token_count_lines": 1
+      },
+      "mal_Mlym": {
+        "not_nfc_lines": 4,
+        "tokens_raw": 409995,
+        "tokens_nfc": 409983,
+        "delta_tokens": -12,
+        "delta_tokens_pct": -0.0029268649617678263,
+        "codepoints_raw": 149336,
+        "codepoints_nfc": 149332,
+        "delta_codepoints": -4,
+        "changed_token_count_lines": 4
+      }
+    },
+    "selected_examples": {
+      "hin_Deva": {
+        "sentence_id": 6,
+        "raw_cp": 143,
+        "nfc_cp": 144,
+        "delta_cp": 1,
+        "raw_bytes": 367,
+        "nfc_bytes": 370,
+        "raw_tokens": 219,
+        "nfc_tokens": 221,
+        "delta_tokens": 2,
+        "raw_text": "इससे पहले, रिंग के सीईओ, जेमी सिमिनॉफ ने बताया था कि कंपनी तब शुरू हुई जब उसके दरवाज़े की घंटी उसके गेराज में स्थित दुकान से सुनाई नहीं देती थी।",
+        "nfc_text": "इससे पहले, रिंग के सीईओ, जेमी सिमिनॉफ ने बताया था कि कंपनी तब शुरू हुई जब उसके दरवाज़े की घंटी उसके गेराज में स्थित दुकान से सुनाई नहीं देती थी।"
+      },
+      "kan_Knda": {
+        "sentence_id": 215,
+        "raw_cp": 148,
+        "nfc_cp": 143,
+        "delta_cp": -5,
+        "raw_bytes": 396,
+        "nfc_bytes": 381,
+        "raw_tokens": 388,
+        "nfc_tokens": 373,
+        "delta_tokens": -15,
+        "raw_text": "1989 ರಲ್ಲಿ ಅವರು ಬ್ರೂಕ್ಸ್ ಮತ್ತು ಗ್ರೋಯ್ನಿಂಗ್ ಜೊತೆ ಸಿಂಪ್ಸನ್ಸ್ ರಚಿಸಲು ಸಹಾಯ ಮಾಡಿದರು, ಮತ್ತು ಪ್ರದರ್ಶನದ ಮೊದಲ ಬರವಣಿಗೆಯಲ್ಲಿ ತಂಡದ ನೇಮಕಾತಿಗೆ ಅವರೇ ಜವಾಬ್ದಾರ.",
+        "nfc_text": "1989 ರಲ್ಲಿ ಅವರು ಬ್ರೂಕ್ಸ್ ಮತ್ತು ಗ್ರೋಯ್ನಿಂಗ್ ಜೊತೆ ಸಿಂಪ್ಸನ್ಸ್ ರಚಿಸಲು ಸಹಾಯ ಮಾಡಿದರು, ಮತ್ತು ಪ್ರದರ್ಶನದ ಮೊದಲ ಬರವಣಿಗೆಯಲ್ಲಿ ತಂಡದ ನೇಮಕಾತಿಗೆ ಅವರೇ ಜವಾಬ್ದಾರ."
+      },
+      "tam_Taml": {
+        "sentence_id": 103,
+        "raw_cp": 181,
+        "nfc_cp": 180,
+        "delta_cp": -1,
+        "raw_bytes": 497,
+        "nfc_bytes": 494,
+        "raw_tokens": 497,
+        "nfc_tokens": 494,
+        "delta_tokens": -3,
+        "raw_text": "செயற்கைக்கோள்கள், இவை இரண்டும் ஆயிரம் பவுண்டுகளுக்கு மேல் எடை கொண்டவை, மணிக்கு பதினேழாயிரத்து மைல் வேகத்தில் பயணிக்கும், பூமிக்கு மேலே நானூற்று தொள்ளாயிரத்து ஒன்று மைல்களில் மோதின.",
+        "nfc_text": "செயற்கைக்கோள்கள், இவை இரண்டும் ஆயிரம் பவுண்டுகளுக்கு மேல் எடை கொண்டவை, மணிக்கு பதினேழாயிரத்து மைல் வேகத்தில் பயணிக்கும், பூமிக்கு மேலே நானூற்று தொள்ளாயிரத்து ஒன்று மைல்களில் மோதின."
+      },
+      "tel_Telu": {
+        "sentence_id": 855,
+        "raw_cp": 191,
+        "nfc_cp": 186,
+        "delta_cp": -5,
+        "raw_bytes": 521,
+        "nfc_bytes": 506,
+        "raw_tokens": 521,
+        "nfc_tokens": 506,
+        "delta_tokens": -15,
+        "raw_text": "దానికి సంబంధించిన కానీ సాధారణంగా ఆల్పైన్ శైలి అధిరోహణ స్కై పర్యటన లేదా పర్వతారోహణం, నిటారుగా భూభాగంపై జరుగుతుంది రెండో వాటిని పాల్గొన్న మరియు చాలా బిరుసైన స్కిస్ మరియు బూట్లు అవసరం పడదు.",
+        "nfc_text": "దానికి సంబంధించిన కానీ సాధారణంగా ఆల్పైన్ శైలి అధిరోహణ స్కై పర్యటన లేదా పర్వతారోహణం, నిటారుగా భూభాగంపై జరుగుతుంది రెండో వాటిని పాల్గొన్న మరియు చాలా బిరుసైన స్కిస్ మరియు బూట్లు అవసరం పడదు."
+      },
+      "mal_Mlym": {
+        "sentence_id": 369,
+        "raw_cp": 125,
+        "nfc_cp": 124,
+        "delta_cp": -1,
+        "raw_bytes": 341,
+        "nfc_bytes": 338,
+        "raw_tokens": 341,
+        "nfc_tokens": 338,
+        "delta_tokens": -3,
+        "raw_text": "കടുവയുടെ അലർച്ച സിംഹത്തിന്റെ നിറഞ്ഞ ഗർജ്ജിക്കുന്ന ഇരമ്പം പോലെ അല്ല, എന്നാൽ മുരളുന്ന, അലറിവിളിച്ച വാക്കുകളുടെ ഒരു വാചകം പോലെ.",
+        "nfc_text": "കടുവയുടെ അലർച്ച സിംഹത്തിന്റെ നിറഞ്ഞ ഗർജ്ജിക്കുന്ന ഇരമ്പം പോലെ അല്ല, എന്നാൽ മുരളുന്ന, അലറിവിളിച്ച വാക്കുകളുടെ ഒരു വാചകം പോലെ."
+      }
+    }
+  },
+  "conceptual_sample_alignment": {
+    "eng_lines": 10,
+    "hin_lines": 10,
+    "same_line_matches": 1,
+    "shuffled_matches": 4,
+    "unmatched_each": 5,
+    "mapping": {
+      "3": 3,
+      "4": 7,
+      "5": 6,
+      "7": 10,
+      "8": 4
+    }
+  }
+}

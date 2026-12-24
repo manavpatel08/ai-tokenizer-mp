@@ -175,3 +175,54 @@ submission/.venv/bin/python submission/partA/prepare_corpus.py
 
 ### Next Experiment
 **Phase 3 (Part A2):** Audit `starter_kit/fertility.py` systematically under the evidence rule—isolating each suspected bug/assumption (double-space splitting, lowercasing, `len()` code points vs. graphemes/bytes, mean-of-ratios vs. micro-average, non-parallel toy corpus, NFC vs. raw, `add_special_tokens=False`, `random.seed`) with exact commands, before/after deltas, and one-sentence proofs.
+
+---
+
+## Entry 003 — Phase 3 (Part A2): Evidence-Rule Audit of `starter_kit/fertility.py`
+
+**Date:** 2026-12-24
+
+### Objective
+Audit `starter_kit/fertility.py` line-by-line under the evidence rule using GPT-2 (`tiktoken==0.14.0`) only, isolating each suspected implementation flaw, fragile design choice, conceptual weakness, and harmless/justified choice—without modifying `starter_kit/` and without starting Part A3's multi-tokenizer comparison.
+
+### Dependencies Used
+- Already installed in `submission/.venv` (no new packages installed): `tiktoken==0.14.0`, `regex==2026.12.23` (used for `\X` Unicode Extended Grapheme Clusters), Python 3.13.7 stdlib.
+
+### Exact Commands Executed
+```bash
+# Tests E1, E2, F, F2 — directly on unmodified starter_kit/fertility.py
+submission/.venv/bin/python starter_kit/fertility.py \
+  --corpus eng=starter_kit/corpus_sample/eng_sample.txt \
+  --corpus hin=starter_kit/corpus_sample/hin_sample.txt --tokenizer gpt2
+submission/.venv/bin/python starter_kit/fertility.py \
+  --corpus hin=starter_kit/corpus_sample/hin_sample.txt \
+  --corpus eng=starter_kit/corpus_sample/eng_sample.txt --tokenizer gpt2
+submission/.venv/bin/python starter_kit/fertility.py \
+  --corpus eng=starter_kit/corpus_sample/eng_sample.txt \
+  --corpus eng=starter_kit/corpus_sample/hin_sample.txt \
+  --corpus hin=starter_kit/corpus_sample/hin_sample.txt --tokenizer gpt2
+
+# Tests A, B, C, D, G + conceptual alignment check
+submission/.venv/bin/python submission/partA/audit_fertility.py
+```
+Plus one read-only Python check inspecting real ZWJ-containing words (`mal_Mlym` `sid=6`, `kan_Knda` `sid=34`, `hin_Deva` `sid=719`) in raw FLORES-200.
+
+### Surprises & Revised Intuitions (Key Value of the Evidence Rule!)
+1. **Lowercasing direction surprised us:** It *increased* English GPT-2 tokens (`+3` on `sample_eng`, `+2.918%`; **`+950` on FLORES `eng_Latn`, `+3.450%`**; acronyms `+20.0%`; mixed case `+22.2%`) while leaving caseless Hindi unchanged (`0%` on sample, `+8` embedded-ASCII tokens on FLORES)—shrinking the `hin/eng` ratio from `6.059 → 5.887` (sample) and `6.320 → 6.109` (FLORES).
+2. **NFC normalization flips sign across scripts:** On `corpus_sample/` it changed **0 lines** (zero effect on `REPORT_v0.md`). On FLORES-200 raw, NFC *increased* Hindi tokens (`+221`, `+0.1102%`, e.g., `sid=6` `219 → 221`) because Unicode's Composition Exclusion Table decomposes precomposed nukta letters (`U+095B → U+091C U+093C`), while *decreasing* Dravidian tokens (`kan −39`, `tel −15`, `mal −12`, `tam −6`; up to `−15` tokens on a single line).
+3. **Minor harness quirk caught honestly:** Two initial example labels in `audit_fertility.py` (`kan_zwj_zwnj` and `mal_chillu_zwj`) contained `ZWNJ=1, ZWJ=0`; we ran a targeted follow-up check on actual `ZWJ=1` words (`തന്\u200dറെ`, `ಗಜಿಯಾನ್\u200d\u200cಟೆಪ್\u200cನ`, `प्रतिष्\u200dठा`) rather than mislabeling ZWNJ as ZWJ.
+4. **GPT-2 hits near-raw-byte fallback on Dravidian scripts:** `tok/UTF-8 byte` on FLORES-200 raw is `0.979–0.997` for Kannada/Tamil/Telugu/Malayalam vs. `0.595` for Hindi and `0.205` for English.
+5. **Duplicate CLI key edge case:** Test F2 silently overwrites `results['eng']` and prints `hin is 1.00x the fertility of eng (better tokenization)` with exit code `0`.
+
+### Summary of Classifications (`submission/partA/audit_findings.md`)
+- **Confirmed implementation bugs (3):** `split(" ")` (Test A), silent `line.lower()` (Test B), duplicate `--corpus` key overwrite + `ratio > 1` label (Test F).
+- **Confirmed conceptual weaknesses (6):** `len(line)` code points (Test C), tiny/non-parallel 10-line sample corpus, `tok/word` ≠ serving cost (FLORES word counts vary `1.72×` across the same 1,012 sentences), single-tokenizer evaluation, `tok/word` & `tok/char` correlated double-counting, Hindi-only extrapolated to all Indic.
+- **Fragile design choices (3):** macro vs. micro averaging (Test D), `base = langs[0]` arg order (Test E), silent NFC normalization (Test G).
+- **Not a flaw / justified choice (1 + note):** `add_special_tokens=False` (`fertility.py:33`, code-inspected; HuggingFace runtime verification deferred to A3). Unused `import sys` and `random.seed(1337)` noted as harmless dead code.
+
+### Limitations
+- `transformers` is not installed yet, so `add_special_tokens=False` was audited via code inspection only (runtime check deferred to A3).
+- Finding 12's exact micro `tok/word` values were double-checked directly against `a2_audit_results.json` (`eng 1.2348`, `hin 7.8176`, `kan 22.8202`, `tam 25.0478`, `tel 20.7086`, `mal 27.4612`). All 6 `starter_kit/` SHA-256 checksums verified unchanged.
+
+### Next Experiment
+**Phase 4 (Part A3):** Install `transformers` (+ minimal tokenizer deps) if approved, compare `gpt2` against ≥1–2 multilingual/Indic-aware open tokenizers across multiple denominators (whitespace word, grapheme cluster, UTF-8 byte, **parallel sentence**) on the 6-language FLORES-200 corpus, and identify the single decision metric for routing and cost.
