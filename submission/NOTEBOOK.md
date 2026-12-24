@@ -241,3 +241,14 @@ Plus one read-only Python check inspecting real ZWJ-containing words (`mal_Mlym`
 - **Key finding on denominators:** Denominator choice flips conclusions (e.g., on IndicBERTv2, `mal_Mlym` is `1.62×` English by `tok/word`, `0.98×` by `tok/cp`, `0.35×` by `tok/byte`, and `1.10×` by `tok/parallel sentence`). Only `tok/parallel sentence` holds semantic meaning constant for routing/cost comparisons.
 - **Significant issues & limitations:** All 5 `<unk>` tokens in `XLM-R` occurred in `tel_Telu` `sid=855` from decomposed `U+0C56` (resolved to `0` under NFC). `IndicBERTv2` and `XLM-R` are encoder tokenizers (not drop-in decoder LLMs), and FLORES-200 reflects formal Wikipedia prose rather than casual chat. Under GPT-2, `233` Tamil and `214` Malayalam single sentences exceeded `512` tokens (max `1,122`).
 - **Detailed outputs:** `submission/partA/benchmark_tokenizers.py`, `submission/partA/metadata/a3_benchmark_results.json`, `submission/partA/tokenizer_comparison.md`.
+
+---
+
+## Entry 005 — Phase 5 (Part A4): Corrected Findings Memo
+
+**Date:** 2026-12-24
+
+- Created the ≤1-page executive memo `submission/partA/corrected_findings_memo.md` synthesizing verified A1–A3 results without rerunning or modifying earlier phases.
+- Core message: reject `REPORT_v0.md` §1's 6× Hindi budget / script-blame claim (`GPT-2` `7.41×–15.53×` vs. `XLM-R` `1.25×–1.38×` and `IndicBERTv2` `1.05×–1.17×` per parallel sentence), do **not** treat encoder tokenizers (`IndicBERTv2`/`XLM-R`) as drop-in generative models, highlight domain/register + model-class mismatch as the biggest caveat, and monitor live language-segmented `prompt_tokens + output_tokens` per served request in production.
+- Verified every quoted metric directly against `a2_audit_results.json` and `a3_benchmark_results.json`; confirmed memo fits cleanly on one page (`35` lines, `23` non-empty, `578` words incl. Markdown table syntax).
+- `starter_kit/` and all A1–A3 outputs remain unchanged. *(Not pushed to GitHub.)*
