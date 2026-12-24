@@ -226,3 +226,18 @@ Plus one read-only Python check inspecting real ZWJ-containing words (`mal_Mlym`
 
 ### Next Experiment
 **Phase 4 (Part A3):** Install `transformers` (+ minimal tokenizer deps) if approved, compare `gpt2` against ≥1–2 multilingual/Indic-aware open tokenizers across multiple denominators (whitespace word, grapheme cluster, UTF-8 byte, **parallel sentence**) on the 6-language FLORES-200 corpus, and identify the single decision metric for routing and cost.
+
+---
+
+## Entry 004 — Phase 4 (Part A3): Multi-Tokenizer & Denominator Benchmark
+
+**Date:** 2026-12-24
+
+- **What was benchmarked:** `gpt2` (`tiktoken`), `xlm-roberta-base` (`e73636d4f7`, SentencePiece-style Unigram, 250,002 vocab), and `ai4bharat/IndicBERTv2-MLM-only` (`8598f13fe5`, WordPiece, 250,000 vocab) on all 6 processed FLORES-200 `devtest` languages (`1,012` aligned sentences each, content-only `add_special_tokens=False`, no lowercasing, no extra NFC, no truncation). Loaded tokenizer JSON files only (no model weights).
+- **Headline results (`tok/parallel sentence`, micro, ratio vs. English):**
+  - `GPT-2`: `eng 26.72 (1.00×)`, `hin 198.08 (7.41×)`, `tel 346.37 (12.96×)`, `kan 362.68 (13.57×)`, `mal 405.06 (15.16×)`, `tam 415.10 (15.53×)` — disproving `REPORT_v0.md`'s claim that the penalty is inherent to the script.
+  - `XLM-R`: `eng 30.30 (1.00×)`, `hin 37.77 (1.25×)`, `tel 39.90 (1.32×)`, `tam 40.87 (1.35×)`, `kan 40.99 (1.35×)`, `mal 41.70 (1.38×)`.
+  - `IndicBERTv2`: `eng 26.76 (1.00×)`, `tam 28.10 (1.05×)`, `tel 28.44 (1.06×)`, `kan 29.37 (1.10×)`, `mal 29.53 (1.10×)`, `hin 31.34 (1.17×)` — most token-efficient across all 5 Indic languages and tied with GPT-2 on English (`+0.13%`).
+- **Key finding on denominators:** Denominator choice flips conclusions (e.g., on IndicBERTv2, `mal_Mlym` is `1.62×` English by `tok/word`, `0.98×` by `tok/cp`, `0.35×` by `tok/byte`, and `1.10×` by `tok/parallel sentence`). Only `tok/parallel sentence` holds semantic meaning constant for routing/cost comparisons.
+- **Significant issues & limitations:** All 5 `<unk>` tokens in `XLM-R` occurred in `tel_Telu` `sid=855` from decomposed `U+0C56` (resolved to `0` under NFC). `IndicBERTv2` and `XLM-R` are encoder tokenizers (not drop-in decoder LLMs), and FLORES-200 reflects formal Wikipedia prose rather than casual chat. Under GPT-2, `233` Tamil and `214` Malayalam single sentences exceeded `512` tokens (max `1,122`).
+- **Detailed outputs:** `submission/partA/benchmark_tokenizers.py`, `submission/partA/metadata/a3_benchmark_results.json`, `submission/partA/tokenizer_comparison.md`.

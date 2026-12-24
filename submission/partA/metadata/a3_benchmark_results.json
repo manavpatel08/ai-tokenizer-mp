@@ -1,0 +1,1322 @@
+{
+  "dataset": {
+    "name": "FLORES-200 devtest (6 languages, processed)",
+    "path": "submission/partA/processed/flores200_devtest_6lang.jsonl",
+    "sentence_count_per_language": 1012,
+    "languages": [
+      {
+        "code": "eng_Latn",
+        "name": "English"
+      },
+      {
+        "code": "hin_Deva",
+        "name": "Hindi"
+      },
+      {
+        "code": "kan_Knda",
+        "name": "Kannada"
+      },
+      {
+        "code": "tam_Taml",
+        "name": "Tamil"
+      },
+      {
+        "code": "tel_Telu",
+        "name": "Telugu"
+      },
+      {
+        "code": "mal_Mlym",
+        "name": "Malayalam"
+      }
+    ],
+    "preprocessing": "strip() + collapse consecutive ASCII spaces only; no lowercasing, no NFC/NFKC, no ZWJ/ZWNJ removal, no special tokens"
+  },
+  "environment": {
+    "tiktoken_version": "0.14.0",
+    "tokenizers_version": "1.0.0",
+    "huggingface_hub_version": "2.8.0",
+    "regex_version": "2026.12.23"
+  },
+  "tokenizers": {
+    "gpt2": {
+      "label": "GPT-2",
+      "repo_or_encoding": "tiktoken:gpt2",
+      "revision": "hash-pinned by tiktoken",
+      "library": "tiktoken==0.14.0",
+      "algorithm": "byte-level BPE",
+      "vocab_size": 50257,
+      "normalizer": null,
+      "pre_tokenizer": "GPT-2 regex (tiktoken built-in)",
+      "special_tokens_added_by_default": false,
+      "content_only_setting": "enc.encode(text) (no BOS/EOS added)",
+      "unk_token": null,
+      "unk_id": null,
+      "truncation": null,
+      "model_max_length_config": 1024,
+      "max_input_chars_per_word": null
+    },
+    "xlm_r": {
+      "label": "XLM-R",
+      "repo_or_encoding": "xlm-roberta-base",
+      "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+      "library": "tokenizers==1.0.0 (via huggingface_hub==2.8.0)",
+      "algorithm": "Unigram (SentencePiece-style)",
+      "vocab_size": 250002,
+      "normalizer": "Precompiled",
+      "pre_tokenizer": {
+        "type": "Sequence",
+        "pretokenizers": [
+          {
+            "type": "WhitespaceSplit"
+          },
+          {
+            "type": "Metaspace",
+            "replacement": "▁",
+            "str_rep": "▁",
+            "add_prefix_space": true
+          }
+        ]
+      },
+      "post_processor_single": [
+        {
+          "SpecialToken": {
+            "id": "<s>",
+            "type_id": 0
+          }
+        },
+        {
+          "Sequence": {
+            "id": "A",
+            "type_id": 0
+          }
+        },
+        {
+          "SpecialToken": {
+            "id": "</s>",
+            "type_id": 0
+          }
+        }
+      ],
+      "special_tokens_map": null,
+      "special_tokens_added_by_default": true,
+      "content_only_setting": "compiled.encode(text, add_special_tokens=False)",
+      "unk_token": "<unk>",
+      "unk_id": 3,
+      "truncation": null,
+      "model_max_length_config": 512,
+      "max_input_chars_per_word": null
+    },
+    "indicbert_v2": {
+      "label": "IndicBERTv2",
+      "repo_or_encoding": "ai4bharat/IndicBERTv2-MLM-only",
+      "revision": "8598f13fe52443bc3fc054fcd665944560145b5c",
+      "library": "tokenizers==1.0.0 (via huggingface_hub==2.8.0)",
+      "algorithm": "WordPiece",
+      "vocab_size": 250000,
+      "normalizer": null,
+      "pre_tokenizer": {
+        "type": "Whitespace"
+      },
+      "post_processor_single": [
+        {
+          "SpecialToken": {
+            "id": "[CLS]",
+            "type_id": 0
+          }
+        },
+        {
+          "Sequence": {
+            "id": "A",
+            "type_id": 0
+          }
+        },
+        {
+          "SpecialToken": {
+            "id": "[SEP]",
+            "type_id": 0
+          }
+        }
+      ],
+      "special_tokens_map": {
+        "cls_token": "[CLS]",
+        "mask_token": "[MASK]",
+        "pad_token": "[PAD]",
+        "sep_token": "[SEP]",
+        "unk_token": "[UNK]"
+      },
+      "special_tokens_added_by_default": true,
+      "content_only_setting": "compiled.encode(text, add_special_tokens=False)",
+      "unk_token": "[UNK]",
+      "unk_id": 0,
+      "truncation": null,
+      "model_max_length_config": null,
+      "max_input_chars_per_word": 100
+    }
+  },
+  "special_token_check_eng_sid1": {
+    "xlm_r": {
+      "no_special": 29,
+      "with_special": 31,
+      "delta": 2
+    },
+    "indicbert_v2": {
+      "no_special": 24,
+      "with_special": 26,
+      "delta": 2
+    }
+  },
+  "results_processed": {
+    "gpt2": {
+      "eng_Latn": {
+        "sentence_count": 1012,
+        "totals": {
+          "tokens": 27044,
+          "words": 21901,
+          "codepoints": 131966,
+          "graphemes": 131966,
+          "utf8_bytes": 132096,
+          "unk_tokens": 0
+        },
+        "micro": {
+          "tok_per_word": 1.2348294598420164,
+          "tok_per_codepoint": 0.2049315732840277,
+          "tok_per_grapheme": 0.2049315732840277,
+          "tok_per_utf8_byte": 0.2047298934108527,
+          "tok_per_sentence": 26.723320158102766
+        },
+        "macro": {
+          "tok_per_word": 1.2444278318059754,
+          "tok_per_codepoint": 0.20700197182994035,
+          "tok_per_grapheme": 0.20700197182994035,
+          "tok_per_utf8_byte": 0.20680162204514005,
+          "tok_per_sentence": 26.723320158102766
+        },
+        "diagnostics": {
+          "empty_tokenizations": 0,
+          "empty_tokenization_sids": [],
+          "unk_token_pct": 0.0,
+          "sentences_with_unk": 0,
+          "sample_unk_sids": [],
+          "min_tokens_per_sentence": 9,
+          "max_tokens_per_sentence": 72,
+          "max_tokens_sentence_id": 276,
+          "sentences_gt_512_tokens": 0
+        }
+      },
+      "hin_Deva": {
+        "sentence_count": 1012,
+        "totals": {
+          "tokens": 200461,
+          "words": 25643,
+          "codepoints": 131052,
+          "graphemes": 85950,
+          "utf8_bytes": 337067,
+          "unk_tokens": 0
+        },
+        "micro": {
+          "tok_per_word": 7.817377061966228,
+          "tok_per_codepoint": 1.529629460061655,
+          "tok_per_grapheme": 2.3322978475858056,
+          "tok_per_utf8_byte": 0.5947215242073535,
+          "tok_per_sentence": 198.08399209486166
+        },
+        "macro": {
+          "tok_per_word": 7.8575417950093485,
+          "tok_per_codepoint": 1.5289513352840256,
+          "tok_per_grapheme": 2.3379621828027464,
+          "tok_per_utf8_byte": 0.5947314872246523,
+          "tok_per_sentence": 198.08399209486166
+        },
+        "diagnostics": {
+          "empty_tokenizations": 0,
+          "empty_tokenization_sids": [],
+          "unk_token_pct": 0.0,
+          "sentences_with_unk": 0,
+          "sample_unk_sids": [],
+          "min_tokens_per_sentence": 60,
+          "max_tokens_per_sentence": 592,
+          "max_tokens_sentence_id": 549,
+          "sentences_gt_512_tokens": 2
+        }
+      },
+      "kan_Knda": {
+        "sentence_count": 1012,
+        "totals": {
+          "tokens": 367028,
+          "words": 16100,
+          "codepoints": 137663,
+          "graphemes": 89994,
+          "utf8_bytes": 375003,
+          "unk_tokens": 0
+        },
+        "micro": {
+          "tok_per_word": 22.796770186335404,
+          "tok_per_codepoint": 2.6661339648271505,
+          "tok_per_grapheme": 4.07836077960753,
+          "tok_per_utf8_byte": 0.9787335034653056,
+          "tok_per_sentence": 362.67588932806325
+        },
+        "macro": {
+          "tok_per_word": 22.997556013414773,
+          "tok_per_codepoint": 2.66421894518773,
+          "tok_per_grapheme": 4.078306662421737,
+          "tok_per_utf8_byte": 0.9785564595897829,
+          "tok_per_sentence": 362.67588932806325
+        },
+        "diagnostics": {
+          "empty_tokenizations": 0,
+          "empty_tokenization_sids": [],
+          "unk_token_pct": 0.0,
+          "sentences_with_unk": 0,
+          "sample_unk_sids": [],
+          "min_tokens_per_sentence": 112,
+          "max_tokens_per_sentence": 1035,
+          "max_tokens_sentence_id": 198,
+          "sentences_gt_512_tokens": 124
+        }
+      },
+      "tam_Taml": {
+        "sentence_count": 1012,
+        "totals": {
+          "tokens": 420077,
+          "words": 16775,
+          "codepoints": 154033,
+          "graphemes": 99624,
+          "utf8_bytes": 421541,
+          "unk_tokens": 0
+        },
+        "micro": {
+          "tok_per_word": 25.041847988077496,
+          "tok_per_codepoint": 2.7271883297734902,
+          "tok_per_grapheme": 4.216624508150646,
+          "tok_per_utf8_byte": 0.9965270282131513,
+          "tok_per_sentence": 415.09584980237156
+        },
+        "macro": {
+          "tok_per_word": 25.245029668220383,
+          "tok_per_codepoint": 2.7248825073575786,
+          "tok_per_grapheme": 4.217718620787283,
+          "tok_per_utf8_byte": 0.9961217910246782,
+          "tok_per_sentence": 415.09584980237156
+        },
+        "diagnostics": {
+          "empty_tokenizations": 0,
+          "empty_tokenization_sids": [],
+          "unk_token_pct": 0.0,
+          "sentences_with_unk": 0,
+          "sample_unk_sids": [],
+          "min_tokens_per_sentence": 130,
+          "max_tokens_per_sentence": 1122,
+          "max_tokens_sentence_id": 341,
+          "sentences_gt_512_tokens": 233
+        }
+      },
+      "tel_Telu": {
+        "sentence_count": 1012,
+        "totals": {
+          "tokens": 350524,
+          "words": 16938,
+          "codepoints": 132231,
+          "graphemes": 76328,
+          "utf8_bytes": 353437,
+          "unk_tokens": 0
+        },
+        "micro": {
+          "tok_per_word": 20.694533002715787,
+          "tok_per_codepoint": 2.6508458682154714,
+          "tok_per_grapheme": 4.592338329315585,
+          "tok_per_utf8_byte": 0.9917580785260174,
+          "tok_per_sentence": 346.3675889328063
+        },
+        "macro": {
+          "tok_per_word": 20.810494391496572,
+          "tok_per_codepoint": 2.6473993475770454,
+          "tok_per_grapheme": 4.615741165042227,
+          "tok_per_utf8_byte": 0.990690927070581,
+          "tok_per_sentence": 346.3675889328063
+        },
+        "diagnostics": {
+          "empty_tokenizations": 0,
+          "empty_tokenization_sids": [],
+          "unk_token_pct": 0.0,
+          "sentences_with_unk": 0,
+          "sample_unk_sids": [],
+          "min_tokens_per_sentence": 86,
+          "max_tokens_per_sentence": 968,
+          "max_tokens_sentence_id": 341,
+          "sentences_gt_512_tokens": 90
+        }
+      },
+      "mal_Mlym": {
+        "sentence_count": 1012,
+        "totals": {
+          "tokens": 409924,
+          "words": 14930,
+          "codepoints": 149265,
+          "graphemes": 79346,
+          "utf8_bytes": 411682,
+          "unk_tokens": 0
+        },
+        "micro": {
+          "tok_per_word": 27.456396517079707,
+          "tok_per_codepoint": 2.7462834555991025,
+          "tok_per_grapheme": 5.166284374763693,
+          "tok_per_utf8_byte": 0.9957297137110682,
+          "tok_per_sentence": 405.0632411067194
+        },
+        "macro": {
+          "tok_per_word": 27.685026160563194,
+          "tok_per_codepoint": 2.743719069253173,
+          "tok_per_grapheme": 5.179961379704411,
+          "tok_per_utf8_byte": 0.9954423805541008,
+          "tok_per_sentence": 405.0632411067194
+        },
+        "diagnostics": {
+          "empty_tokenizations": 0,
+          "empty_tokenization_sids": [],
+          "unk_token_pct": 0.0,
+          "sentences_with_unk": 0,
+          "sample_unk_sids": [],
+          "min_tokens_per_sentence": 128,
+          "max_tokens_per_sentence": 1024,
+          "max_tokens_sentence_id": 341,
+          "sentences_gt_512_tokens": 214
+        }
+      }
+    },
+    "xlm_r": {
+      "eng_Latn": {
+        "sentence_count": 1012,
+        "totals": {
+          "tokens": 30661,
+          "words": 21901,
+          "codepoints": 131966,
+          "graphemes": 131966,
+          "utf8_bytes": 132096,
+          "unk_tokens": 0
+        },
+        "micro": {
+          "tok_per_word": 1.3999817359937903,
+          "tok_per_codepoint": 0.23234014821999607,
+          "tok_per_grapheme": 0.23234014821999607,
+          "tok_per_utf8_byte": 0.23211149467054262,
+          "tok_per_sentence": 30.297430830039527
+        },
+        "macro": {
+          "tok_per_word": 1.4126251064325934,
+          "tok_per_codepoint": 0.23432935259196244,
+          "tok_per_grapheme": 0.23432935259196244,
+          "tok_per_utf8_byte": 0.2341186643466544,
+          "tok_per_sentence": 30.297430830039527
+        },
+        "diagnostics": {
+          "empty_tokenizations": 0,
+          "empty_tokenization_sids": [],
+          "unk_token_pct": 0.0,
+          "sentences_with_unk": 0,
+          "sample_unk_sids": [],
+          "min_tokens_per_sentence": 10,
+          "max_tokens_per_sentence": 84,
+          "max_tokens_sentence_id": 549,
+          "sentences_gt_512_tokens": 0
+        }
+      },
+      "hin_Deva": {
+        "sentence_count": 1012,
+        "totals": {
+          "tokens": 38222,
+          "words": 25643,
+          "codepoints": 131052,
+          "graphemes": 85950,
+          "utf8_bytes": 337067,
+          "unk_tokens": 0
+        },
+        "micro": {
+          "tok_per_word": 1.4905432281714308,
+          "tok_per_codepoint": 0.2916552208283735,
+          "tok_per_grapheme": 0.44470040721349624,
+          "tok_per_utf8_byte": 0.11339585304998709,
+          "tok_per_sentence": 37.76877470355731
+        },
+        "macro": {
+          "tok_per_word": 1.5056357120113981,
+          "tok_per_codepoint": 0.2938503122935441,
+          "tok_per_grapheme": 0.4479943199831168,
+          "tok_per_utf8_byte": 0.11450163476233387,
+          "tok_per_sentence": 37.76877470355731
+        },
+        "diagnostics": {
+          "empty_tokenizations": 0,
+          "empty_tokenization_sids": [],
+          "unk_token_pct": 0.0,
+          "sentences_with_unk": 0,
+          "sample_unk_sids": [],
+          "min_tokens_per_sentence": 11,
+          "max_tokens_per_sentence": 112,
+          "max_tokens_sentence_id": 549,
+          "sentences_gt_512_tokens": 0
+        }
+      },
+      "kan_Knda": {
+        "sentence_count": 1012,
+        "totals": {
+          "tokens": 41482,
+          "words": 16100,
+          "codepoints": 137663,
+          "graphemes": 89994,
+          "utf8_bytes": 375003,
+          "unk_tokens": 0
+        },
+        "micro": {
+          "tok_per_word": 2.5765217391304347,
+          "tok_per_codepoint": 0.3013300596383923,
+          "tok_per_grapheme": 0.46094184056714893,
+          "tok_per_utf8_byte": 0.11061778172441288,
+          "tok_per_sentence": 40.9901185770751
+        },
+        "macro": {
+          "tok_per_word": 2.604700204454064,
+          "tok_per_codepoint": 0.3030544953223764,
+          "tok_per_grapheme": 0.4634451492829363,
+          "tok_per_utf8_byte": 0.11149632223461109,
+          "tok_per_sentence": 40.9901185770751
+        },
+        "diagnostics": {
+          "empty_tokenizations": 0,
+          "empty_tokenization_sids": [],
+          "unk_token_pct": 0.0,
+          "sentences_with_unk": 0,
+          "sample_unk_sids": [],
+          "min_tokens_per_sentence": 12,
+          "max_tokens_per_sentence": 125,
+          "max_tokens_sentence_id": 341,
+          "sentences_gt_512_tokens": 0
+        }
+      },
+      "tam_Taml": {
+        "sentence_count": 1012,
+        "totals": {
+          "tokens": 41357,
+          "words": 16775,
+          "codepoints": 154033,
+          "graphemes": 99624,
+          "utf8_bytes": 421541,
+          "unk_tokens": 0
+        },
+        "micro": {
+          "tok_per_word": 2.4653949329359164,
+          "tok_per_codepoint": 0.26849441353476206,
+          "tok_per_grapheme": 0.41513089215450094,
+          "tok_per_utf8_byte": 0.09810908072998831,
+          "tok_per_sentence": 40.866600790513836
+        },
+        "macro": {
+          "tok_per_word": 2.485316074902899,
+          "tok_per_codepoint": 0.26914805059684926,
+          "tok_per_grapheme": 0.4160405383241462,
+          "tok_per_utf8_byte": 0.09857577618405076,
+          "tok_per_sentence": 40.866600790513836
+        },
+        "diagnostics": {
+          "empty_tokenizations": 0,
+          "empty_tokenization_sids": [],
+          "unk_token_pct": 0.0,
+          "sentences_with_unk": 0,
+          "sample_unk_sids": [],
+          "min_tokens_per_sentence": 9,
+          "max_tokens_per_sentence": 115,
+          "max_tokens_sentence_id": 549,
+          "sentences_gt_512_tokens": 0
+        }
+      },
+      "tel_Telu": {
+        "sentence_count": 1012,
+        "totals": {
+          "tokens": 40377,
+          "words": 16938,
+          "codepoints": 132231,
+          "graphemes": 76328,
+          "utf8_bytes": 353437,
+          "unk_tokens": 5
+        },
+        "micro": {
+          "tok_per_word": 2.383811547998583,
+          "tok_per_codepoint": 0.30535199764049276,
+          "tok_per_grapheme": 0.5289932921077455,
+          "tok_per_utf8_byte": 0.11424101042052756,
+          "tok_per_sentence": 39.898221343873516
+        },
+        "macro": {
+          "tok_per_word": 2.407253243120982,
+          "tok_per_codepoint": 0.3067160729372789,
+          "tok_per_grapheme": 0.5322161730489087,
+          "tok_per_utf8_byte": 0.11523986495871537,
+          "tok_per_sentence": 39.898221343873516
+        },
+        "diagnostics": {
+          "empty_tokenizations": 0,
+          "empty_tokenization_sids": [],
+          "unk_token_pct": 0.012383287515169527,
+          "sentences_with_unk": 1,
+          "sample_unk_sids": [
+            855
+          ],
+          "min_tokens_per_sentence": 12,
+          "max_tokens_per_sentence": 123,
+          "max_tokens_sentence_id": 162,
+          "sentences_gt_512_tokens": 0
+        }
+      },
+      "mal_Mlym": {
+        "sentence_count": 1012,
+        "totals": {
+          "tokens": 42197,
+          "words": 14930,
+          "codepoints": 149265,
+          "graphemes": 79346,
+          "utf8_bytes": 411682,
+          "unk_tokens": 0
+        },
+        "micro": {
+          "tok_per_word": 2.8263228399196247,
+          "tok_per_codepoint": 0.2826985562590024,
+          "tok_per_grapheme": 0.5318100471353313,
+          "tok_per_utf8_byte": 0.10249901623097439,
+          "tok_per_sentence": 41.69664031620553
+        },
+        "macro": {
+          "tok_per_word": 2.849321163613681,
+          "tok_per_codepoint": 0.2843263924088266,
+          "tok_per_grapheme": 0.5341698057060354,
+          "tok_per_utf8_byte": 0.1033870419270555,
+          "tok_per_sentence": 41.69664031620553
+        },
+        "diagnostics": {
+          "empty_tokenizations": 0,
+          "empty_tokenization_sids": [],
+          "unk_token_pct": 0.0,
+          "sentences_with_unk": 0,
+          "sample_unk_sids": [],
+          "min_tokens_per_sentence": 13,
+          "max_tokens_per_sentence": 120,
+          "max_tokens_sentence_id": 162,
+          "sentences_gt_512_tokens": 0
+        }
+      }
+    },
+    "indicbert_v2": {
+      "eng_Latn": {
+        "sentence_count": 1012,
+        "totals": {
+          "tokens": 27078,
+          "words": 21901,
+          "codepoints": 131966,
+          "graphemes": 131966,
+          "utf8_bytes": 132096,
+          "unk_tokens": 0
+        },
+        "micro": {
+          "tok_per_word": 1.2363819003698462,
+          "tok_per_codepoint": 0.2051892154039677,
+          "tok_per_grapheme": 0.2051892154039677,
+          "tok_per_utf8_byte": 0.20498728197674418,
+          "tok_per_sentence": 26.75691699604743
+        },
+        "macro": {
+          "tok_per_word": 1.2447828544859934,
+          "tok_per_codepoint": 0.2071345694500584,
+          "tok_per_grapheme": 0.2071345694500584,
+          "tok_per_utf8_byte": 0.20694188268415964,
+          "tok_per_sentence": 26.75691699604743
+        },
+        "diagnostics": {
+          "empty_tokenizations": 0,
+          "empty_tokenization_sids": [],
+          "unk_token_pct": 0.0,
+          "sentences_with_unk": 0,
+          "sample_unk_sids": [],
+          "min_tokens_per_sentence": 9,
+          "max_tokens_per_sentence": 75,
+          "max_tokens_sentence_id": 276,
+          "sentences_gt_512_tokens": 0
+        }
+      },
+      "hin_Deva": {
+        "sentence_count": 1012,
+        "totals": {
+          "tokens": 31715,
+          "words": 25643,
+          "codepoints": 131052,
+          "graphemes": 85950,
+          "utf8_bytes": 337067,
+          "unk_tokens": 0
+        },
+        "micro": {
+          "tok_per_word": 1.2367897671879264,
+          "tok_per_codepoint": 0.24200317431248664,
+          "tok_per_grapheme": 0.3689936009307737,
+          "tok_per_utf8_byte": 0.0940910857485307,
+          "tok_per_sentence": 31.33893280632411
+        },
+        "macro": {
+          "tok_per_word": 1.2470381231115577,
+          "tok_per_codepoint": 0.2440783466163124,
+          "tok_per_grapheme": 0.37156012772747304,
+          "tok_per_utf8_byte": 0.09518386766599846,
+          "tok_per_sentence": 31.33893280632411
+        },
+        "diagnostics": {
+          "empty_tokenizations": 0,
+          "empty_tokenization_sids": [],
+          "unk_token_pct": 0.0,
+          "sentences_with_unk": 0,
+          "sample_unk_sids": [],
+          "min_tokens_per_sentence": 9,
+          "max_tokens_per_sentence": 86,
+          "max_tokens_sentence_id": 549,
+          "sentences_gt_512_tokens": 0
+        }
+      },
+      "kan_Knda": {
+        "sentence_count": 1012,
+        "totals": {
+          "tokens": 29723,
+          "words": 16100,
+          "codepoints": 137663,
+          "graphemes": 89994,
+          "utf8_bytes": 375003,
+          "unk_tokens": 0
+        },
+        "micro": {
+          "tok_per_word": 1.8461490683229813,
+          "tok_per_codepoint": 0.2159113196719525,
+          "tok_per_grapheme": 0.3302775740604929,
+          "tok_per_utf8_byte": 0.07926069924773935,
+          "tok_per_sentence": 29.370553359683793
+        },
+        "macro": {
+          "tok_per_word": 1.8627963482944405,
+          "tok_per_codepoint": 0.217364851705608,
+          "tok_per_grapheme": 0.33226880516079155,
+          "tok_per_utf8_byte": 0.08005711465187362,
+          "tok_per_sentence": 29.370553359683793
+        },
+        "diagnostics": {
+          "empty_tokenizations": 0,
+          "empty_tokenization_sids": [],
+          "unk_token_pct": 0.0,
+          "sentences_with_unk": 0,
+          "sample_unk_sids": [],
+          "min_tokens_per_sentence": 8,
+          "max_tokens_per_sentence": 91,
+          "max_tokens_sentence_id": 341,
+          "sentences_gt_512_tokens": 0
+        }
+      },
+      "tam_Taml": {
+        "sentence_count": 1012,
+        "totals": {
+          "tokens": 28439,
+          "words": 16775,
+          "codepoints": 154033,
+          "graphemes": 99624,
+          "utf8_bytes": 421541,
+          "unk_tokens": 0
+        },
+        "micro": {
+          "tok_per_word": 1.6953204172876304,
+          "tok_per_codepoint": 0.18462926775431238,
+          "tok_per_grapheme": 0.28546334216654623,
+          "tok_per_utf8_byte": 0.06746437475832719,
+          "tok_per_sentence": 28.10177865612648
+        },
+        "macro": {
+          "tok_per_word": 1.7079474506197165,
+          "tok_per_codepoint": 0.1857677940598224,
+          "tok_per_grapheme": 0.2869305881715598,
+          "tok_per_utf8_byte": 0.06811779893005417,
+          "tok_per_sentence": 28.10177865612648
+        },
+        "diagnostics": {
+          "empty_tokenizations": 0,
+          "empty_tokenization_sids": [],
+          "unk_token_pct": 0.0,
+          "sentences_with_unk": 0,
+          "sample_unk_sids": [],
+          "min_tokens_per_sentence": 7,
+          "max_tokens_per_sentence": 77,
+          "max_tokens_sentence_id": 341,
+          "sentences_gt_512_tokens": 0
+        }
+      },
+      "tel_Telu": {
+        "sentence_count": 1012,
+        "totals": {
+          "tokens": 28783,
+          "words": 16938,
+          "codepoints": 132231,
+          "graphemes": 76328,
+          "utf8_bytes": 353437,
+          "unk_tokens": 0
+        },
+        "micro": {
+          "tok_per_word": 1.6993151493682843,
+          "tok_per_codepoint": 0.21767210412081886,
+          "tok_per_grapheme": 0.3770962163295252,
+          "tok_per_utf8_byte": 0.08143742732085209,
+          "tok_per_sentence": 28.441699604743082
+        },
+        "macro": {
+          "tok_per_word": 1.7195904032164182,
+          "tok_per_codepoint": 0.2199617522212762,
+          "tok_per_grapheme": 0.3809618183751301,
+          "tok_per_utf8_byte": 0.08273822895365035,
+          "tok_per_sentence": 28.441699604743082
+        },
+        "diagnostics": {
+          "empty_tokenizations": 0,
+          "empty_tokenization_sids": [],
+          "unk_token_pct": 0.0,
+          "sentences_with_unk": 0,
+          "sample_unk_sids": [],
+          "min_tokens_per_sentence": 7,
+          "max_tokens_per_sentence": 82,
+          "max_tokens_sentence_id": 162,
+          "sentences_gt_512_tokens": 0
+        }
+      },
+      "mal_Mlym": {
+        "sentence_count": 1012,
+        "totals": {
+          "tokens": 29883,
+          "words": 14930,
+          "codepoints": 149265,
+          "graphemes": 79346,
+          "utf8_bytes": 411682,
+          "unk_tokens": 0
+        },
+        "micro": {
+          "tok_per_word": 2.0015405224380443,
+          "tok_per_codepoint": 0.20020098482564566,
+          "tok_per_grapheme": 0.3766163385677917,
+          "tok_per_utf8_byte": 0.07258757973387225,
+          "tok_per_sentence": 29.528656126482215
+        },
+        "macro": {
+          "tok_per_word": 2.019563809395344,
+          "tok_per_codepoint": 0.20202665517992607,
+          "tok_per_grapheme": 0.37927486364654456,
+          "tok_per_utf8_byte": 0.07349875136064647,
+          "tok_per_sentence": 29.528656126482215
+        },
+        "diagnostics": {
+          "empty_tokenizations": 0,
+          "empty_tokenization_sids": [],
+          "unk_token_pct": 0.0,
+          "sentences_with_unk": 0,
+          "sample_unk_sids": [],
+          "min_tokens_per_sentence": 9,
+          "max_tokens_per_sentence": 78,
+          "max_tokens_sentence_id": 341,
+          "sentences_gt_512_tokens": 0
+        }
+      }
+    }
+  },
+  "ratios_vs_english_micro": {
+    "gpt2": {
+      "eng_Latn": {
+        "tok_per_word": 1.0,
+        "tok_per_codepoint": 1.0,
+        "tok_per_grapheme": 1.0,
+        "tok_per_utf8_byte": 1.0,
+        "tok_per_sentence": 1.0
+      },
+      "hin_Deva": {
+        "tok_per_word": 6.330734175200501,
+        "tok_per_codepoint": 7.464098555187707,
+        "tok_per_grapheme": 11.38086147590994,
+        "tok_per_utf8_byte": 2.90490809280042,
+        "tok_per_sentence": 7.412402011536755
+      },
+      "kan_Knda": {
+        "tok_per_word": 18.461472557718224,
+        "tok_per_codepoint": 13.009874086761565,
+        "tok_per_grapheme": 19.90108558799317,
+        "tok_per_utf8_byte": 4.780608670084049,
+        "tok_per_sentence": 13.57151308977962
+      },
+      "tam_Taml": {
+        "tok_per_word": 20.279600384073554,
+        "tok_per_codepoint": 13.307799701482342,
+        "tok_per_grapheme": 20.575768001871328,
+        "tok_per_utf8_byte": 4.867520866692961,
+        "tok_per_sentence": 15.533094216831831
+      },
+      "tel_Telu": {
+        "tok_per_word": 16.75902112455548,
+        "tok_per_codepoint": 12.935273104752364,
+        "tok_per_grapheme": 22.409130304927547,
+        "tok_per_utf8_byte": 4.844227005656442,
+        "tok_per_sentence": 12.961248336044964
+      },
+      "mal_Mlym": {
+        "tok_per_word": 22.23497042303515,
+        "tok_per_codepoint": 13.400977758526519,
+        "tok_per_grapheme": 25.209801944980978,
+        "tok_per_utf8_byte": 4.863626396331063,
+        "tok_per_sentence": 15.157668983878125
+      }
+    },
+    "xlm_r": {
+      "eng_Latn": {
+        "tok_per_word": 1.0,
+        "tok_per_codepoint": 1.0,
+        "tok_per_grapheme": 1.0,
+        "tok_per_utf8_byte": 1.0,
+        "tok_per_sentence": 1.0
+      },
+      "hin_Deva": {
+        "tok_per_word": 1.0646876240234338,
+        "tok_per_codepoint": 1.2552941153855754,
+        "tok_per_grapheme": 1.914005868638865,
+        "tok_per_utf8_byte": 0.48854044566358223,
+        "tok_per_sentence": 1.246599915201722
+      },
+      "kan_Knda": {
+        "tok_per_word": 1.8403966801048774,
+        "tok_per_codepoint": 1.2969349548364397,
+        "tok_per_grapheme": 1.9839095571665755,
+        "tok_per_utf8_byte": 0.47657175221512815,
+        "tok_per_sentence": 1.3529239098529076
+      },
+      "tam_Taml": {
+        "tok_per_word": 1.7610193544316723,
+        "tok_per_codepoint": 1.1556092031091096,
+        "tok_per_grapheme": 1.7867376574169422,
+        "tok_per_utf8_byte": 0.4226808365059371,
+        "tok_per_sentence": 1.3488470695672026
+      },
+      "tel_Telu": {
+        "tok_per_word": 1.7027447478137363,
+        "tok_per_codepoint": 1.3142455145176368,
+        "tok_per_grapheme": 2.276805348367331,
+        "tok_per_utf8_byte": 0.4921816154890581,
+        "tok_per_sentence": 1.3168846417272755
+      },
+      "mal_Mlym": {
+        "tok_per_word": 2.0188283655810215,
+        "tok_per_codepoint": 1.2167443226012038,
+        "tok_per_grapheme": 2.288928759018334,
+        "tok_per_utf8_byte": 0.44159388304513203,
+        "tok_per_sentence": 1.3762434362871399
+      }
+    },
+    "indicbert_v2": {
+      "eng_Latn": {
+        "tok_per_word": 1.0,
+        "tok_per_codepoint": 1.0,
+        "tok_per_grapheme": 1.0,
+        "tok_per_utf8_byte": 1.0,
+        "tok_per_sentence": 1.0
+      },
+      "hin_Deva": {
+        "tok_per_word": 1.0003298874061148,
+        "tok_per_codepoint": 1.1794146872487483,
+        "tok_per_grapheme": 1.7983089423306922,
+        "tok_per_utf8_byte": 0.45900938263674984,
+        "tok_per_sentence": 1.1712460299874436
+      },
+      "kan_Knda": {
+        "tok_per_word": 1.493186747372096,
+        "tok_per_codepoint": 1.0522547164424583,
+        "tok_per_grapheme": 1.6096244308467023,
+        "tok_per_utf8_byte": 0.3866615454549589,
+        "tok_per_sentence": 1.0976807740601227
+      },
+      "tam_Taml": {
+        "tok_per_word": 1.3711947876141661,
+        "tok_per_codepoint": 0.899800057185375,
+        "tok_per_grapheme": 1.3912200093193898,
+        "tok_per_utf8_byte": 0.3291149290226748,
+        "tok_per_sentence": 1.0502622054804638
+      },
+      "tel_Telu": {
+        "tok_per_word": 1.3744257731854197,
+        "tok_per_codepoint": 1.0608359883450764,
+        "tok_per_grapheme": 1.8377974475272223,
+        "tok_per_utf8_byte": 0.39728038996141807,
+        "tok_per_sentence": 1.0629662456606839
+      },
+      "mal_Mlym": {
+        "tok_per_word": 1.6188691551043506,
+        "tok_per_codepoint": 0.9756896064517746,
+        "tok_per_grapheme": 1.8354587390293668,
+        "tok_per_utf8_byte": 0.3541077233372328,
+        "tok_per_sentence": 1.1035896299578996
+      }
+    }
+  },
+  "unk_samples": {
+    "gpt2": {},
+    "xlm_r": {
+      "tel_Telu": [
+        {
+          "sentence_id": 855,
+          "unk_count": 5,
+          "total_tokens": 63,
+          "snippet": "దానికి సంబంధించిన కానీ సాధారణంగా ఆల్పైన్ శైలి అధిరోహణ స్కై పర్యటన లేదా పర్వతారోహణం, నిటారుగా భూభాగంపై జరుగుతుంది రెం"
+        }
+      ]
+    },
+    "indicbert_v2": {}
+  },
+  "sensitivity_raw_vs_processed": {
+    "gpt2": {
+      "eng_Latn": {
+        "raw_tokens": 27044,
+        "processed_tokens": 27044,
+        "delta_tokens": 0,
+        "delta_pct": 0.0
+      },
+      "hin_Deva": {
+        "raw_tokens": 200483,
+        "processed_tokens": 200461,
+        "delta_tokens": -22,
+        "delta_pct": -0.010973498999915204
+      },
+      "kan_Knda": {
+        "raw_tokens": 367504,
+        "processed_tokens": 367028,
+        "delta_tokens": -476,
+        "delta_pct": -0.12952239975619315
+      },
+      "tam_Taml": {
+        "raw_tokens": 420177,
+        "processed_tokens": 420077,
+        "delta_tokens": -100,
+        "delta_pct": -0.02379949402275708
+      },
+      "tel_Telu": {
+        "raw_tokens": 350797,
+        "processed_tokens": 350524,
+        "delta_tokens": -273,
+        "delta_pct": -0.07782278639783122
+      },
+      "mal_Mlym": {
+        "raw_tokens": 409995,
+        "processed_tokens": 409924,
+        "delta_tokens": -71,
+        "delta_pct": -0.017317284357126306
+      }
+    },
+    "xlm_r": {
+      "eng_Latn": {
+        "raw_tokens": 30661,
+        "processed_tokens": 30661,
+        "delta_tokens": 0,
+        "delta_pct": 0.0
+      },
+      "hin_Deva": {
+        "raw_tokens": 38222,
+        "processed_tokens": 38222,
+        "delta_tokens": 0,
+        "delta_pct": 0.0
+      },
+      "kan_Knda": {
+        "raw_tokens": 41482,
+        "processed_tokens": 41482,
+        "delta_tokens": 0,
+        "delta_pct": 0.0
+      },
+      "tam_Taml": {
+        "raw_tokens": 41357,
+        "processed_tokens": 41357,
+        "delta_tokens": 0,
+        "delta_pct": 0.0
+      },
+      "tel_Telu": {
+        "raw_tokens": 40377,
+        "processed_tokens": 40377,
+        "delta_tokens": 0,
+        "delta_pct": 0.0
+      },
+      "mal_Mlym": {
+        "raw_tokens": 42197,
+        "processed_tokens": 42197,
+        "delta_tokens": 0,
+        "delta_pct": 0.0
+      }
+    },
+    "indicbert_v2": {
+      "eng_Latn": {
+        "raw_tokens": 27078,
+        "processed_tokens": 27078,
+        "delta_tokens": 0,
+        "delta_pct": 0.0
+      },
+      "hin_Deva": {
+        "raw_tokens": 31715,
+        "processed_tokens": 31715,
+        "delta_tokens": 0,
+        "delta_pct": 0.0
+      },
+      "kan_Knda": {
+        "raw_tokens": 29723,
+        "processed_tokens": 29723,
+        "delta_tokens": 0,
+        "delta_pct": 0.0
+      },
+      "tam_Taml": {
+        "raw_tokens": 28439,
+        "processed_tokens": 28439,
+        "delta_tokens": 0,
+        "delta_pct": 0.0
+      },
+      "tel_Telu": {
+        "raw_tokens": 28783,
+        "processed_tokens": 28783,
+        "delta_tokens": 0,
+        "delta_pct": 0.0
+      },
+      "mal_Mlym": {
+        "raw_tokens": 29883,
+        "processed_tokens": 29883,
+        "delta_tokens": 0,
+        "delta_pct": 0.0
+      }
+    }
+  },
+  "sensitivity_lowercase": {
+    "gpt2": {
+      "eng_Latn": {
+        "orig_tokens": 27044,
+        "lower_tokens": 27994,
+        "delta_tokens": 950,
+        "delta_pct": 3.512793965389735
+      },
+      "hin_Deva": {
+        "orig_tokens": 200461,
+        "lower_tokens": 200469,
+        "delta_tokens": 8,
+        "delta_pct": 0.003990801203226563
+      },
+      "kan_Knda": {
+        "orig_tokens": 367028,
+        "lower_tokens": 367050,
+        "delta_tokens": 22,
+        "delta_pct": 0.005994093093714921
+      },
+      "tam_Taml": {
+        "orig_tokens": 420077,
+        "lower_tokens": 420100,
+        "delta_tokens": 23,
+        "delta_pct": 0.005475186691963616
+      },
+      "tel_Telu": {
+        "orig_tokens": 350524,
+        "lower_tokens": 350624,
+        "delta_tokens": 100,
+        "delta_pct": 0.028528717006538782
+      },
+      "mal_Mlym": {
+        "orig_tokens": 409924,
+        "lower_tokens": 409935,
+        "delta_tokens": 11,
+        "delta_pct": 0.0026834242444941014
+      }
+    },
+    "xlm_r": {
+      "eng_Latn": {
+        "orig_tokens": 30661,
+        "lower_tokens": 31219,
+        "delta_tokens": 558,
+        "delta_pct": 1.8199015035386974
+      },
+      "hin_Deva": {
+        "orig_tokens": 38222,
+        "lower_tokens": 38228,
+        "delta_tokens": 6,
+        "delta_pct": 0.01569776568468421
+      },
+      "kan_Knda": {
+        "orig_tokens": 41482,
+        "lower_tokens": 41504,
+        "delta_tokens": 22,
+        "delta_pct": 0.053035051347572436
+      },
+      "tam_Taml": {
+        "orig_tokens": 41357,
+        "lower_tokens": 41367,
+        "delta_tokens": 10,
+        "delta_pct": 0.02417970355683439
+      },
+      "tel_Telu": {
+        "orig_tokens": 40377,
+        "lower_tokens": 40447,
+        "delta_tokens": 70,
+        "delta_pct": 0.17336602521237338
+      },
+      "mal_Mlym": {
+        "orig_tokens": 42197,
+        "lower_tokens": 42211,
+        "delta_tokens": 14,
+        "delta_pct": 0.03317771405550158
+      }
+    },
+    "indicbert_v2": {
+      "eng_Latn": {
+        "orig_tokens": 27078,
+        "lower_tokens": 27802,
+        "delta_tokens": 724,
+        "delta_pct": 2.6737572937439986
+      },
+      "hin_Deva": {
+        "orig_tokens": 31715,
+        "lower_tokens": 31723,
+        "delta_tokens": 8,
+        "delta_pct": 0.025224657102317517
+      },
+      "kan_Knda": {
+        "orig_tokens": 29723,
+        "lower_tokens": 29753,
+        "delta_tokens": 30,
+        "delta_pct": 0.1009319382296538
+      },
+      "tam_Taml": {
+        "orig_tokens": 28439,
+        "lower_tokens": 28456,
+        "delta_tokens": 17,
+        "delta_pct": 0.05977706670417384
+      },
+      "tel_Telu": {
+        "orig_tokens": 28783,
+        "lower_tokens": 28870,
+        "delta_tokens": 87,
+        "delta_pct": 0.3022617517284508
+      },
+      "mal_Mlym": {
+        "orig_tokens": 29883,
+        "lower_tokens": 29897,
+        "delta_tokens": 14,
+        "delta_pct": 0.04684937924572499
+      }
+    }
+  },
+  "sensitivity_nfc": {
+    "gpt2": {
+      "eng_Latn": {
+        "orig_tokens": 27044,
+        "nfc_tokens": 27044,
+        "delta_tokens": 0,
+        "delta_pct": 0.0
+      },
+      "hin_Deva": {
+        "orig_tokens": 200461,
+        "nfc_tokens": 200682,
+        "delta_tokens": 221,
+        "delta_pct": 0.11024588323913379
+      },
+      "kan_Knda": {
+        "orig_tokens": 367028,
+        "nfc_tokens": 366989,
+        "delta_tokens": -39,
+        "delta_pct": -0.010625892302494631
+      },
+      "tam_Taml": {
+        "orig_tokens": 420077,
+        "nfc_tokens": 420071,
+        "delta_tokens": -6,
+        "delta_pct": -0.0014283095718165954
+      },
+      "tel_Telu": {
+        "orig_tokens": 350524,
+        "nfc_tokens": 350509,
+        "delta_tokens": -15,
+        "delta_pct": -0.004279307550980817
+      },
+      "mal_Mlym": {
+        "orig_tokens": 409924,
+        "nfc_tokens": 409912,
+        "delta_tokens": -12,
+        "delta_pct": -0.002927371903084474
+      }
+    },
+    "xlm_r": {
+      "eng_Latn": {
+        "orig_tokens": 30661,
+        "nfc_tokens": 30661,
+        "delta_tokens": 0,
+        "delta_pct": 0.0
+      },
+      "hin_Deva": {
+        "orig_tokens": 38222,
+        "nfc_tokens": 38221,
+        "delta_tokens": -1,
+        "delta_pct": -0.0026162942807807024
+      },
+      "kan_Knda": {
+        "orig_tokens": 41482,
+        "nfc_tokens": 41459,
+        "delta_tokens": -23,
+        "delta_pct": -0.05544573549973482
+      },
+      "tam_Taml": {
+        "orig_tokens": 41357,
+        "nfc_tokens": 41354,
+        "delta_tokens": -3,
+        "delta_pct": -0.007253911067050318
+      },
+      "tel_Telu": {
+        "orig_tokens": 40377,
+        "nfc_tokens": 40372,
+        "delta_tokens": -5,
+        "delta_pct": -0.012383287515169527
+      },
+      "mal_Mlym": {
+        "orig_tokens": 42197,
+        "nfc_tokens": 42190,
+        "delta_tokens": -7,
+        "delta_pct": -0.01658885702775079
+      }
+    },
+    "indicbert_v2": {
+      "eng_Latn": {
+        "orig_tokens": 27078,
+        "nfc_tokens": 27078,
+        "delta_tokens": 0,
+        "delta_pct": 0.0
+      },
+      "hin_Deva": {
+        "orig_tokens": 31715,
+        "nfc_tokens": 31661,
+        "delta_tokens": -54,
+        "delta_pct": -0.17026643544064324
+      },
+      "kan_Knda": {
+        "orig_tokens": 29723,
+        "nfc_tokens": 29715,
+        "delta_tokens": -8,
+        "delta_pct": -0.026915183527907685
+      },
+      "tam_Taml": {
+        "orig_tokens": 28439,
+        "nfc_tokens": 28439,
+        "delta_tokens": 0,
+        "delta_pct": 0.0
+      },
+      "tel_Telu": {
+        "orig_tokens": 28783,
+        "nfc_tokens": 28780,
+        "delta_tokens": -3,
+        "delta_pct": -0.010422819025118994
+      },
+      "mal_Mlym": {
+        "orig_tokens": 29883,
+        "nfc_tokens": 29880,
+        "delta_tokens": -3,
+        "delta_pct": -0.010039152695512499
+      }
+    }
+  }
+}
