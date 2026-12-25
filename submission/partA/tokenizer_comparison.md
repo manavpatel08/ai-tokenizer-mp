@@ -137,7 +137,7 @@ Macro averages = mean of per-sentence ratios across 1,012 lines (for `tok/sent`,
 
 | Tokenizer | `tok/word` Macro vs Micro Range | `tok/cp` / `tok/gc` / `tok/B` Macro vs Micro |
 |---|---|---|
-| **GPT-2** | Macro is **+0.51% to +0.88% higher** (`kan`: `22.998` vs `22.797`; `mal`: `27.685` vs `27.456`) | Within `±0.51%` (`tel tok/gc`: `4.616` vs `4.592`) |
+| **GPT-2** | Macro is **+0.51% to +0.88% higher** (`kan`: `22.998` vs `22.797`; `mal`: `27.685` vs `27.456`) | **`−0.13% to +1.01%`** (`eng_Latn`: `0.2070` vs `0.2049` on `cp`/`gc`, `0.2068` vs `0.2047` on `B`, `+1.01%`; `tel tok/gc`: `4.616` vs `4.592`, `+0.51%`) |
 | **XLM-R** | Macro is **+0.81% to +1.09% higher** (`kan`: `2.605` vs `2.577`) | Within `+0.2% to +1.0%` |
 | **IndicBERTv2** | Macro is **+0.68% to +1.19% higher** (`tel`: `1.720` vs `1.699`) | Within `+0.5% to +1.6%` |
 
@@ -152,7 +152,7 @@ Macro consistently sits slightly above micro because shorter sentences contain p
   - `GPT-2`: drops tokens wherever repeated spaces existed (`eng 0`, `hin -22`, `kan -476 [-0.130%]`, `tam -100`, `tel -273`, `mal -71`).
   - `XLM-R` & `IndicBERTv2`: **`0` delta** on all 6 languages (their pre-tokenizers collapse spaces).
 - **Lowercasing (`processed`):** Hurts **all three** case-sensitive tokenizers on English while barely affecting caseless Indic scripts:
-  - `GPT-2`: `eng +950 (+3.513%)` vs. Indic `+0.003% to +0.029%`.
+  - `GPT-2`: `eng +950 (+3.513% total tokens)` vs. Indic `+0.003% to +0.029%`. *(Note: A2/A4 cite `+3.45%` for the **same `+950` tokens** measured as `macro tok/word` change on raw FLORES `eng_Latn`, `1.2444 → 1.2874`, whereas `+3.513%` is `27,044 → 27,994` total tokens.)*
   - `XLM-R`: `eng +558 (+1.820%)` vs. Indic `+0.016% to +0.173%`.
   - `IndicBERTv2`: `eng +724 (+2.674%)` vs. Indic `+0.025% to +0.302%`.
 - **NFC normalization (`processed`):** Flips sign depending on tokenizer vocabulary! On `hin_Deva`, NFC yields **`+221 (+0.110%)`** for GPT-2, **`−1 (−0.003%)`** for XLM-R, and **`−54 (−0.170%)`** for IndicBERTv2. Dravidian deltas are tiny (`−0.000%` to `−0.055%`).
@@ -166,3 +166,4 @@ Macro consistently sits slightly above micro because shorter sentences contain p
 - **Corpus caveats (from A1 manifest):** FLORES-200 is formal Wikipedia-family prose (281 articles, translated from English), with untransliterated ASCII in `tel_Telu` (`1,515` chars), triple-quote `"""` artifacts in Tamil/Telugu/Malayalam, and occasional translation quirks (`tam_Taml` `sid=750`, `tel_Telu` `sid=1012`). Production chat traffic with code-mixing/slang/emojis must still be measured.
 - **Context-window warning for GPT-2:** Under GPT-2, `233` Tamil, `214` Malayalam, `124` Kannada, `90` Telugu, and `2` Hindi single sentences exceed `512` tokens (max `1,122` in Tamil—exceeding GPT-2's `1,024` limit!). XLM-R and IndicBERTv2 peak at `125` and `91` tokens respectively (`0` sentences `>512`).
 - **Validation passed:** Equal counts (`1,012` each), contiguous aligned `sentence_id`s (`1..1012`), `0` empty tokenizations, `sum(sentence)` totals match stored totals, micro averages independently verified against totals, `0` truncation, `starter_kit/` SHA-256 unchanged.
+- **Reproduction commands:** `submission/.venv/bin/python submission/partA/benchmark_tokenizers.py` (downloads pinned tokenizer JSONs only if uncached; no model weights) or append `--offline` when already cached.

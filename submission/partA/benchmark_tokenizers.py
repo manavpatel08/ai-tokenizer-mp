@@ -3,7 +3,7 @@
 benchmark_tokenizers.py — Corrected multi-tokenizer & multi-denominator
 benchmark on FLORES-200 devtest (6 languages) for Part A3.
 
-Tokenizers (loaded from cached tokenizer files only; NO model weights):
+Tokenizers (loaded from tokenizer JSON/config files only; NO model weights):
   1. gpt2                             -> tiktoken "gpt2" (byte-level BPE)
   2. xlm-roberta-base                 -> HF tokenizers tokenizer.json (pinned SHA)
   3. ai4bharat/IndicBERTv2-MLM-only   -> HF tokenizers tokenizer.json (pinned SHA)
@@ -15,11 +15,13 @@ No lowercasing, no extra NFC/NFKC normalization, no truncation, and
 add_special_tokens=False for content-only comparison.
 
 Usage:
-    submission/.venv/bin/python submission/partA/benchmark_tokenizers.py
+    submission/.venv/bin/python submission/partA/benchmark_tokenizers.py           # downloads tokenizer files if uncached
+    submission/.venv/bin/python submission/partA/benchmark_tokenizers.py --offline # strictly uses local cache only
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import pathlib
 import unicodedata
@@ -64,7 +66,7 @@ HF_SPECS = [
 ]
 
 
-def load_tokenizers() -> tuple[dict[str, dict], dict[str, dict]]:
+def load_tokenizers(offline: bool = False) -> tuple[dict[str, dict], dict[str, dict]]:
     """Return (callables_and_meta, serializable_metadata)."""
     runners: dict[str, dict] = {}
     meta: dict[str, dict] = {}
@@ -103,7 +105,7 @@ def load_tokenizers() -> tuple[dict[str, dict], dict[str, dict]]:
                     repo_id=spec["repo_id"],
                     filename=fn,
                     revision=spec["revision"],
-                    local_files_only=True,
+                    local_files_only=offline,
                 )
             )
         tj = json.loads(cached["tokenizer.json"].read_text("utf-8"))
@@ -304,7 +306,15 @@ def sample_unk_examples(lines: list[str], runner: dict, sids: list[int], limit: 
 
 
 def main() -> None:
-    runners, tok_meta = load_tokenizers()
+    ap = argparse.ArgumentParser(description="Benchmark GPT-2, XLM-R, and IndicBERTv2 on FLORES-200 devtest")
+    ap.add_argument(
+        "--offline",
+        action="store_true",
+        help="Require pre-cached HuggingFace tokenizer files only (no network requests)",
+    )
+    args = ap.parse_args()
+
+    runners, tok_meta = load_tokenizers(offline=args.offline)
     sids, proc_texts = load_processed_corpus()
     raw_texts = load_raw_corpus()
 

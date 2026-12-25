@@ -252,3 +252,70 @@ Plus one read-only Python check inspecting real ZWJ-containing words (`mal_Mlym`
 - Core message: reject `REPORT_v0.md` §1's 6× Hindi budget / script-blame claim (`GPT-2` `7.41×–15.53×` vs. `XLM-R` `1.25×–1.38×` and `IndicBERTv2` `1.05×–1.17×` per parallel sentence), do **not** treat encoder tokenizers (`IndicBERTv2`/`XLM-R`) as drop-in generative models, highlight domain/register + model-class mismatch as the biggest caveat, and monitor live language-segmented `prompt_tokens + output_tokens` per served request in production.
 - Verified every quoted metric directly against `a2_audit_results.json` and `a3_benchmark_results.json`; confirmed memo fits cleanly on one page (`35` lines, `23` non-empty, `578` words incl. Markdown table syntax).
 - `starter_kit/` and all A1–A3 outputs remain unchanged. *(Not pushed to GitHub.)*
+
+---
+
+## Entry 006 — Part B, Phase B1: KV Cache Capacity Reconciliation
+
+**Date:** 2026-12-24
+
+- Derived exact KV cache size per token from `starter_kit/bench/model_spec.md`: `2 × 28 × 8 × 128 × 2 = 114,688 bytes/token` (`112.0 KiB/token`, `448.0 MiB` per `4,096`-token sequence).
+- Calculated theoretical concurrency on 1× L4 (`24`, `gpu_memory_utilization=0.92`, `4.2B` fp16 weights = `8.400e9 B`, `~1.6` non-KV overhead): **`25` concurrent `4,096`-token sequences** (`105,329` tokens, `12.080 GB`) under decimal GB vs. **`28`** (`118,497` tokens, `12.657 GiB`) under binary GiB.
+- Reconciled against `bench_log.csv`: decimal GB matches all 11 non-preempted rows' `kv_cache_util` to 2 decimal places (`0.01`–`0.93`) and matches preemption leaving `25` unpreempted sequences (`32−7=25`, `48−23=25`) at `0.97`. Detailed report: `submission/partB/b1_kv_cache_reconciliation.md`.
+- `starter_kit/` and all Part A files remain unchanged. *(Not committed or pushed.)*
+
+---
+
+## Entry 007 — Part B, Phase B2: Long-Context (`prompt_len=3584`) Throughput Anomaly
+
+**Date:** 2026-12-24
+
+- Analyzed all 6 rows of the `prompt_len=3584, gen_len=512` sweep in `starter_kit/bench/bench_log.csv`. `reported_tok_s` scales up to `B=24` (`1,607.4 tok/s`, `0` preemptions, `kv_cache_util=0.93`) and then **drops** at `B=32` (`1,384.0 tok/s`, `−13.9%`, `7` preempted) and `B=48` (`1,298.5 tok/s`, `−19.2%`, `23` preempted), with `kv_cache_util` pinned at `0.97` and `itl_ms_p50` flat near `~100 ms`.
+- Mechanism: B1's `105,329`-token KV pool caps concurrent `4,096`-token sequences at `25`; `B=32` (`1.24×`) and `B=48` (`1.87×`) oversubscribe it, leaving exactly `25` unpreempted sequences (`32−7`, `48−23`) while preemption/eviction overhead degrades throughput and spikes `ttft_ms_p50`/`e2e_ms_p95`. Engine-internal eviction policy (recompute vs. swap) is not disclosed in the files.
+- Proposed change: cap `max_num_seqs = 24` (`11.274 GB`, `0.93` util, `~7,025` tokens headroom, `0` preemptions). Predicted continuous-batching effect: `+16.1%` vs. `B=32` (`81.54 s` vs. `94.71 s`) and `+23.8%` vs. `B=48` (`122.31 s` vs. `151.41 s`, matched even by two non-overlapping `B=24` waves at `122.32 s`). Detailed report: `submission/partB/b2_long_context_anomaly.md`.
+- `starter_kit/`, Part A, and B1 outputs remain unchanged. *(Not committed or pushed.)*
+
+---
+
+## Entry 008 — Phase 8 (Part B3): Misread Column & Honest Goodput
+
+**Date:** 2026-12-25
+
+- **Hypothesis:** `REPORT_v0.md` §2's two claims ("long prompts give better throughput" and "`B=48` ≈ `3,200 tok/s`") both stem from reading `reported_tok_s` (prefill + decode combined) as output-generation throughput, plus invalid linear scaling past the KV-cache ceiling.
+- **Experiment:** Verified `num_requests × (prompt_len + gen_len) / wall_clock_s` against `reported_tok_s` across all 13 rows of `starter_kit/bench/bench_log.csv` and derived `B=24` (`3584/512`, `W=61.16 s`) output goodput two independent ways: direct (`24 × 512 / 61.16`) and removing prefill (`1,607.4 × 512 / 4,096`).
+- **Result:** `reported_tok_s` matches total (prefill + decode) tok/s within `±0.19 tok/s` on all 13 rows. Both independent methods give **`200.9 tok/s`** for `B=24` (`200.9156` vs. `200.9250`, diff `0.0047%`). At `B=16`, long prompts show `+48.5%` *total* tok/s (`1,311.4` vs. `883.2`) only because prefill is `87.5%` vs. `66.7%`—output goodput is **`44.3%` lower** (`163.94` vs. `294.46 tok/s`). Actual `B=48` is `1,298.5` total / **`162.31` output tok/s** (`3,200` overestimates output goodput by `19.7×`).
+- **Conclusion:** Report output-only goodput and workload-specific capacity separately; never pack prompts for throughput or linearly extrapolate past KV capacity. Detailed report: `submission/partB/b3_goodput_and_column_audit.md`.
+- `starter_kit/`, Part A, B1, and B2 remain unchanged. *(Not committed or pushed.)*
+
+---
+
+## Entry 009 — Phase 9 (Part B4): Diagnostic Counter
+
+**Date:** 2026-12-25
+
+- Added the single-paragraph B4 answer in `submission/partB/b4_diagnostic_counter.md`, selecting the serving stack's **cumulative scheduler preemption-event counter** (illustrative generic name `scheduler_preemption_events_total`, since the serving engine is unspecified in `model_spec.md`).
+- Clearly distinguished total preemption events from `bench_log.csv`'s `preempted_seqs` (*sequences preempted at least once*). Expected values on the `prompt_len=3584` sweep: **`0`** at `B=24` (`kv_cache_util=0.93`), **`≥ 7`** at `B=32` (`kv_cache_util=0.97`), and **`≥ 23`** at `B=48` (`kv_cache_util=0.97`), higher if sequences are evicted repeatedly.
+- `starter_kit/`, Part A, B1, B2, and B3 remain unchanged. *(Not committed or pushed.)*
+
+---
+
+## Entry 010 — Phase 10 (Part C): Engineering Decision Memo
+
+**Date:** 2026-12-25
+
+- Created the 1-page decision memo `submission/partC/memo.md` comparing (a) SFT on synthetic pairs, (b) `≤1B` inference-time rewriter, and (c) prompt engineering across Hindi, Kannada, Tamil, Telugu, Bengali, and Marathi under the fixed constraints (`1× A100-80GB` for 2 wks, 1 HI+KN reviewer @ `10 h/wk`, launch review in 3 wks, `$0` API budget).
+- Recommendation: staged **(c) prompt-engineering first** (with HI+KN-only LoRA fallback if Day-5 kill criterion trips), because **reviewer throughput (`20 h` → `400–600` pairs, `2.2%–3.3%` of `18k` synthetic pairs, `0%` of `ta/te/bn/mr`), not GPU compute (`~5–40` GPU-h vs. `~235` usable), is the binding bottleneck**.
+- Verified rendered PDF page count via headless Chrome: **1 page on both US Letter and A4** (`40` lines, `774` words). Note: initial draft spilled to page 2 when rendered and was tightened ~25% before finalizing.
+- `starter_kit/`, Part A, and Part B (B1–B4) remain unchanged. *(Not committed or pushed.)*
+
+---
+
+## Entry 011 — Phase 11: Final QA Corrections (P0 & P1)
+
+**Date:** 2026-12-25
+
+- Applied all P0 and P1 fixes from the read-only pre-submission QA audit without changing underlying experimental results or touching `starter_kit/`.
+- Updated `submission/AI_USAGE.md` to cover Phases 0–11 honestly (incl. caught mistakes/API surprises and human-verification status) and updated `submission/requirements.txt` to pin all 22 installed packages (incl. `tokenizers==1.0.0`, `huggingface_hub==2.8.0`).
+- Corrected GPT-2 `cp/gc/B` macro-vs-micro range in `submission/partA/tokenizer_comparison.md` §5 (`Within ±0.51%` → `−0.13% to +1.01%`), added explicit `+3.45%` macro `tok/word` vs. `+3.513%` total-token note for the same `+950` English lowercasing tokens, and added `--offline` flag (default download-if-needed) to `submission/partA/benchmark_tokenizers.py`.
+- Tightened `submission/partC/memo.md` (`4.2B: ~4–23` GPU-h, `14B: ~11–50` GPU-h; null `SE₀ ≈ 4.6%` vs. observed `SE ≈ 4.4%`; ties shrink effective `n < 120/lang`) and visually re-verified **1 page on both US Letter and A4** for both `partA/corrected_findings_memo.md` and `partC/memo.md` *(initial post-edit Letter draft of Part C spilled 3 lines onto page 2 and was trimmed slightly before re-rendering)*.
+- `starter_kit/` checksums and `partA/metadata/checksums.sha256` verified clean; nothing committed or pushed.
